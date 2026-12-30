@@ -1,0 +1,26 @@
+# Wgrywa stronę na GitHub Pages po każdej zmianie w main
+name: Strona
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: strona
+  cancel-in-progress: true
+jobs:
+  publikuj:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.p.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir _site && cp index.html filmy.js manifest.webmanifest ikona-*.png _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: p
+        uses: actions/deploy-pages@v4
