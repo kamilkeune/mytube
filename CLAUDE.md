@@ -27,6 +27,7 @@ W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 
 - Listy odcinków: playlisty `UULF` + identyfikator kanału bez `UC` (najnowsze długie) i `UULP` (popularne długie). To nieoficjalna sztuczka YouTube, sprawdzona 30.12.2026 na wszystkich 16 kanałach. Gdy przestanie działać, strona pokazuje filmy zapisane w `filmy.js`.
 - Tytuły odcinków: `youtube.com/oembed`.
 - Podsumowania: Gemini API (`generateContent`) dostaje link do filmu. Klucz użytkownika jest tylko w jego przeglądarce (`mytube-klucz`), nigdy w kodzie ani w kopii. Lista modeli to `MODELE` w `index.html`, od najlepszego do zapasowego. Filmy powyżej 90 minut idą w częściach po 75 minut z przerwą, żeby zmieścić się w darmowym limicie.
+- Dyktowanie notatek: strona nagrywa mikrofon (`MediaRecorder`, do 5 minut), zamienia nagranie na WAV 16 kHz i wysyła do Gemini tym samym kluczem. Zapisują się tylko główne myśli jako zwykła notatka z minutą filmu, bez nagrania i pełnego tekstu. Po błędzie nagranie czeka w pamięci karty na ponowienie. Instrukcja dla AI to `ZASADY_NOTATKI`.
 - Dane użytkownika (postęp, notatki, podsumowania, dodane filmy) są w `localStorage` pod kluczem `mytube`. Zmieniając stronę, nie wolno zepsuć odczytu starych danych: pilnuje tego funkcja `popraw`.
 - Repozytorium jest publiczne: żadnych prywatnych informacji ani kluczy w plikach.
 
