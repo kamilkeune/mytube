@@ -6,7 +6,7 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 - Zero Shortsów: link do Shorta nie przechodzi, a film do 3 minut odpada po uruchomieniu.
 - Zero autoodtwarzania, nieskończonego przewijania i rekomendacji. Po filmie nic nie włącza się samo.
 - Strona główna pokazuje 12 filmów na dziś. Zestaw zmienia się raz na dobę, nie po odświeżeniu.
-- Wygląd: układ jak YouTube (menu z lewej, tematy u góry, siatka, film z panelem po prawej). Kolory neutralne plus niebieski `#065fd4`. Bez czerwonego i bordowego. Własna nazwa i własny znak, bez logo YouTube.
+- Wygląd „Ile masz czasu”, celowo inny niż YouTube: filmy bez miniaturek, pogrupowane według długości (kwadrans, do godziny, do dwóch godzin, cały wieczór w niebieskim bloku), duże cyfry, menu u góry. Krój Archivo. Kolory neutralne plus niebieski `#065fd4`. Bez czerwonego i bordowego. Własna nazwa i własny znak, bez logo YouTube.
 - Teksty po polsku, krótko i zwyczajnie.
 - Za darmo: GitHub Pages, bez serwera, bez płatnych usług.
 
@@ -20,7 +20,7 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
 
 ## Jak dodać kanał
-W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie przyciskiem „+ Dodaj”, ale tylko w jednej przeglądarce.
+W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie przyciskiem „Dodaj film”, ale tylko w jednej przeglądarce.
 
 ## Co warto wiedzieć technicznie
 - Film gra przez oficjalny odtwarzacz (IFrame API) z `youtube-nocookie.com`. Z pliku na dysku YouTube zwraca błąd 153, dlatego strona musi stać pod adresem https.

@@ -13,143 +13,160 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikona-180.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme:dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
 <style>
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fff,#0f0f0f);
-  --ink:light-dark(#0f0f0f,#f1f1f1);
-  --soft:light-dark(#606060,#aaa);
-  --chip:light-dark(#f2f2f2,#272727);
-  --chip2:light-dark(#e5e5e5,#3f3f3f);
-  --line:light-dark(#0000001a,#ffffff33);
-  --pole:light-dark(#fff,#121212);
-  --obrys:light-dark(#ccc,#303030);
-  --akcent:light-dark(#065fd4,#3ea6ff);
+  --bg:light-dark(#fff,#0d0f12);
+  --ink:light-dark(#111,#f3f3f3);
+  --soft:light-dark(#4d4d4d,#b0b4ba);
+  --chip:light-dark(#efefef,#23272d);
+  --chip2:light-dark(#dedede,#343a42);
+  --line:light-dark(#111,#5a616b);
+  --pole:light-dark(#fff,#15181d);
+  --obrys:light-dark(#767676,#747c87);
+  --akcent:light-dark(#065fd4,#6cb0ff);
+  --blok:#065fd4;
+  --brzeg:48px;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/20px Roboto,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Archivo,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:2px solid var(--akcent);outline-offset:2px}
-.p{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 16px;border-radius:18px;background:var(--chip);font-weight:500;white-space:nowrap}
+:focus-visible{outline:3px solid var(--akcent);outline-offset:2px}
+.p{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:3px;background:var(--chip);font-weight:600;white-space:nowrap}
 .p:hover{background:var(--chip2)}
-.p.mocny{background:var(--ink);color:var(--bg)}
-.p.niebieski{background:var(--akcent);color:light-dark(#fff,#0f0f0f)}
-.p[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.p.mocny,.p[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.p.niebieski{background:var(--blok);color:#fff}
 .p:disabled{opacity:.5;cursor:default}
-.ikona{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.ikona{display:grid;place-items:center;width:44px;height:44px;border-radius:3px}
 .ikona:hover{background:var(--chip)}
-.link{color:var(--akcent);font-weight:500}
+.link{color:var(--akcent);font-weight:600}
 .link:hover{text-decoration:underline}
 .szary{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Góra */
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 16px;background:var(--bg)}
-.lewa,.prawa{display:flex;align-items:center;gap:8px}
-.logo{display:flex;align-items:center;gap:6px;padding:8px;font-size:20px;font-weight:700;letter-spacing:-.8px}
-.logo svg{width:28px;height:28px;stroke:none}
-.szukaj{display:flex;flex:0 1 640px}
-.szukaj input{flex:1;height:40px;padding:0 16px;border:1px solid var(--obrys);border-right:0;border-radius:40px 0 0 40px;background:var(--pole);font-size:16px}
-.szukaj button{display:grid;place-items:center;width:64px;height:40px;border:1px solid var(--obrys);border-radius:0 40px 40px 0;background:var(--chip)}
-#lupa{display:none}
-
-/* Menu z lewej */
-#menu{position:fixed;top:56px;left:0;bottom:0;z-index:9;width:240px;padding:12px;overflow-y:auto;background:var(--bg)}
-#menu>div{padding:12px 0;border-bottom:1px solid var(--line)}
-#menu>div:first-child{padding-top:0}
-#menu>div:last-child{border:0}
-#menu h2{padding:6px 12px;font-size:16px;line-height:22px;font-weight:500}
-#menu a{display:flex;align-items:center;gap:20px;height:40px;padding:0 12px;border-radius:10px}
-#menu a:hover{background:var(--chip)}
-#menu a[aria-current=true]{background:var(--chip);font-weight:500}
-#menu a>span:not(.av){flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#menu a small{color:var(--soft);font-size:12px}
-#zaslona{position:fixed;inset:56px 0 0;z-index:8;background:#0008;display:none}
-main{margin-left:240px;padding:0 24px 80px}
-body.zwin #menu{display:none}
-body.zwin main{margin-left:0}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;height:64px;padding:0 var(--brzeg);background:var(--bg)}
+.prawa{display:flex;align-items:center;gap:4px;margin-left:auto}
+.logo{display:flex;align-items:center;gap:9px;min-height:44px;font-size:22px;font-weight:700}
+.logo svg{width:30px;height:30px;stroke:none}
+#menu{display:flex;gap:20px}
+#menu a{padding:10px 0;font-weight:500;white-space:nowrap;text-underline-offset:7px;text-decoration-thickness:3px}
+#menu a:hover,#menu a[aria-current=true]{text-decoration-line:underline}
+#menu small,#wiecej small{font-size:14px;color:var(--soft)}
+.szukaj{display:none;flex:1}
+.szukaj input{flex:1;height:44px;padding:0 14px;border:1px solid var(--obrys);border-radius:3px 0 0 3px;background:var(--pole)}
+.szukaj button{display:grid;place-items:center;width:52px;height:44px;border-radius:0 3px 3px 0;background:var(--blok);color:#fff}
+header.szuka #menu,header.szuka .prawa{display:none}
+header.szuka .szukaj{display:flex}
+main{padding:0 var(--brzeg) 72px}
+#wiecej{display:none}
 
 /* Awatary */
-.av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;position:relative;color:#fff;font-weight:500;font-size:16px}
+.av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;position:relative;color:#fff;font-weight:600}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#menu .av{width:24px;height:24px;font-size:12px}
 
-/* Pasek tematów */
-.tematy{position:sticky;top:56px;z-index:5;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -24px;padding:12px 24px;background:var(--bg)}
-.tematy button{flex:none;height:32px;padding:0 12px;border-radius:8px;background:var(--chip);font-weight:500}
-.tematy button:hover{background:var(--chip2)}
-.tematy button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* Tematy */
+.tytul{margin:18px 0 16px;font-size:clamp(56px,6.6vw,84px);line-height:.95;font-weight:800;font-stretch:75%;letter-spacing:-.024em}
+.tematy{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:24px}
+.tematy button{flex:none;min-height:44px;padding:0;font-weight:500;color:var(--soft);text-underline-offset:7px;text-decoration-thickness:3px}
+.tematy button:hover{color:var(--ink)}
+.tematy button[aria-pressed=true]{color:var(--akcent);font-weight:700;text-decoration-line:underline}
 
-/* Kafelki */
-.siatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 16px;margin-top:12px}
-.naglowek{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 4px}
-.naglowek h1,.naglowek h2{font-size:20px;line-height:28px;font-weight:700}
-.kadr{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--chip);color:var(--soft)}
-.kadr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kadr .czas{position:absolute;right:8px;bottom:8px;padding:0 4px;border-radius:4px;background:#000c;color:#fff;font-size:12px;line-height:18px;font-weight:500}
-.kadr .postep{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff8}
-.kadr .postep i{display:block;height:100%;background:var(--akcent)}
-.film .dol{display:flex;gap:12px;margin-top:12px}
-.film h3{font-size:16px;line-height:22px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.film p{color:var(--soft);margin-top:2px}
-.film.gotowy .kadr img{opacity:.5}
-.koniec{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--soft);text-align:center}
-.pusto{max-width:560px;margin:48px auto;text-align:center}
-.pusto h2{font-size:20px;line-height:28px;margin-bottom:8px}
+/* Filmy według czasu */
+.czasy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px 28px;align-items:start}
+.czasy h2,.wieczor h2{font-size:26px;line-height:30px;font-weight:700;font-stretch:85%}
+.czasy h2{margin-bottom:12px}
+.lista-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 28px;margin-top:16px}
+.film{display:block;padding:12px 0 18px;border-top:1px solid var(--line)}
+.ile{display:flex;align-items:baseline;gap:6px;color:var(--akcent);font-size:17px;line-height:1;font-weight:600}
+.ile b{font-size:54px;line-height:.95;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
+.film h3{margin-top:6px;font-size:18px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
+.film:hover h3{text-decoration:underline;text-underline-offset:3px}
+.film p{margin-top:4px;font-size:15px;line-height:21px;color:var(--soft)}
+.film .stan{color:var(--ink);font-weight:600}
+.postep{display:block;height:4px;margin:8px 0 10px;background:var(--chip2)}
+.postep i{display:block;height:100%;background:var(--akcent)}
+.film.gotowy .ile{color:var(--soft)}
+.wieczor{margin:32px calc(-1*var(--brzeg)) -72px;padding:28px var(--brzeg) 32px;background:var(--blok);color:#fff}
+.wieczor :focus-visible,.wieczor:focus-visible{outline-color:#fff}
+.wieczor .film{border-color:#fff8;padding-bottom:16px}
+.wieczor .film *{color:#fff}
+.wieczor .film:first-of-type{border:0}
+.wieczor .film:first-of-type .ile{flex-direction:column;gap:12px;font-size:22px}
+.wieczor .film:first-of-type b{font-size:120px;line-height:.8;font-weight:800;letter-spacing:-.04em}
+.wieczor .film:first-of-type h3{margin-top:20px;font-size:32px;line-height:35px;font-weight:700;font-stretch:85%}
+.wieczor .postep{background:#fff5}.wieczor .postep i{background:#fff}
+@media (min-width:1201px){
+  .dzis.z-wieczorem{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:32px;min-height:calc(100vh - 64px)}
+  .dzis.z-wieczorem .wieczor{display:flex;flex-direction:column;margin:-64px calc(-1*var(--brzeg)) -72px 0;padding:36px 32px}
+  .wieczor .film:first-of-type{margin-top:auto}
+  .wieczor .film:first-of-type b{font-size:158px}
+  body:has(.wieczor) header{margin-right:330px;padding-right:32px;gap:16px}
+  body:has(.wieczor) #menu{gap:16px}
+}
+.naglowek{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 8px}
+.naglowek h1{font-size:52px;line-height:54px;font-weight:800;font-stretch:75%;letter-spacing:-.02em}
+.naglowek h2{font-size:26px;line-height:30px;font-weight:700;font-stretch:85%}
+.dzis .naglowek{margin-bottom:16px}
+.dzis .naglowek h2{font-size:38px;line-height:40px;font-weight:800;font-stretch:75%}
+.koniec{margin-top:36px;color:var(--soft)}
+.pusto{max-width:560px;margin:32px 0}
+.pusto h2{font-size:26px;line-height:30px;margin-bottom:8px;font-stretch:85%}
 .pusto .p{margin-top:16px}
 
 /* Kanał */
 .kanal{display:flex;align-items:center;gap:24px;padding:28px 0 12px}
-.kanal .av{width:128px;height:128px;font-size:52px}
-.kanal h1{font-size:32px;line-height:40px;font-weight:700}
+.kanal .av{width:96px;height:96px;font-size:40px}
+.kanal h1{font-size:52px;line-height:54px;font-weight:800;font-stretch:75%;letter-spacing:-.02em}
 .kanal p{margin-top:6px;max-width:60ch}
 .zakladki{display:flex;gap:24px;border-bottom:1px solid var(--line);overflow-x:auto}
-.zakladki button{flex:none;height:48px;padding:0;font-size:16px;font-weight:500;color:var(--soft);border-bottom:2px solid transparent}
-.zakladki button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.zakladki button{flex:none;height:48px;padding:0;font-size:16px;font-weight:500;color:var(--soft);border-bottom:3px solid transparent}
+.zakladki button[aria-selected=true]{color:var(--ink);border-color:var(--akcent)}
 .pobieram{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:20px}
-.pobieram>div{width:320px;height:200px;border-radius:12px;overflow:hidden;background:#000}
+.pobieram>div{width:320px;height:200px;overflow:hidden;background:#000}
 
 /* Film */
-.ogladam{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px;max-width:1754px;margin:0 auto;padding-top:24px}
-.ekran{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;color:#fff}
+.ogladam{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:32px;max-width:1754px;margin:0 auto;padding-top:12px}
+.ekran{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;color:#fff}
 .ekran iframe,.ekran>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 .napis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
 .napis h2{font-size:20px;line-height:28px}
 .napis p{color:#aaa;max-width:46ch}
 .napis .p{background:#f1f1f1;color:#0f0f0f;margin-top:6px}
-.ogladam h1{margin-top:12px;font-size:20px;line-height:28px;font-weight:700}
+.ogladam h1{margin-top:18px;font-size:36px;line-height:38px;font-weight:700;font-stretch:80%;letter-spacing:-.01em}
 .rzad{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
 .wlasciciel{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500}
 .wlasciciel .av{width:40px;height:40px}
 .akcje{display:flex;flex-wrap:wrap;gap:8px}
-.opis{margin-top:12px;padding:12px;border-radius:12px;background:var(--chip)}
+.opis{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .opis>*+*{margin-top:10px}
 .opis b{font-weight:500}
 .opis ul{display:flex;flex-wrap:wrap;gap:4px 16px}
 
 /* Panel: podsumowanie i notatki */
-.panel{align-self:start;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel{align-self:start;border:1px solid var(--line)}
 .panel .zakladki{padding:0 16px}
 .panel .srodek{padding:16px;max-height:calc(100vh - 170px);overflow-y:auto}
-.panel h2{font-size:16px;line-height:22px;font-weight:700;margin:20px 0 8px}
+.panel h2{font-size:20px;line-height:24px;font-stretch:85%;font-weight:700;margin:20px 0 8px}
 .panel h2:first-child{margin-top:0}
 .panel .p{margin:12px 8px 0 0}
-textarea{display:block;width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--obrys);border-radius:8px;background:var(--pole);font-size:16px;line-height:22px;resize:vertical}
+textarea{display:block;width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--obrys);border-radius:3px;background:var(--pole);font-size:16px;line-height:22px;resize:vertical}
 .wpis{padding:12px 0;border-bottom:1px solid var(--line)}
 .wpis:last-child{border:0}
 .wpis p{white-space:pre-wrap;overflow-wrap:anywhere}
 .wpis b{font-weight:500}
-.wpis .min{display:flex;gap:14px;margin-top:4px;font-size:12px}
+.wpis .min button{padding:6px 0}
+.wpis .min{display:flex;gap:14px;margin-top:4px;font-size:14px}
 .minuta{padding:0;color:var(--akcent);font-weight:500}
 .minuta:hover{text-decoration:underline}
 .lista li{position:relative;padding:4px 0 4px 18px}
@@ -161,53 +178,62 @@ textarea{display:block;width:100%;min-height:84px;padding:10px 12px;border:1px s
 
 /* Strona z notatkami */
 .zeszyt{max-width:860px}
-.zeszyt article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
-.zeszyt h3{font-size:16px;line-height:22px;font-weight:500}
+.zeszyt article{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.zeszyt h3{font-size:20px;line-height:24px;font-weight:600}
 
 /* Okna */
-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:0;border-radius:12px;background:light-dark(#fff,#212121);color:var(--ink);overflow-y:auto}
+dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:24px;border:0;border-radius:4px;background:light-dark(#fff,#191d22);color:var(--ink);overflow-y:auto}
 dialog::backdrop{background:#0009}
 dialog h2{font-size:20px;line-height:28px;margin-bottom:6px}
 dialog h3{font-size:16px;line-height:22px;font-weight:500;margin-top:24px}
 dialog label{display:grid;gap:6px;margin-top:16px;font-weight:500}
-dialog input{height:44px;padding:0 12px;border:1px solid var(--obrys);border-radius:8px;background:var(--pole);font-size:16px;font-weight:400}
+dialog input{height:44px;padding:0 12px;border:1px solid var(--obrys);border-radius:3px;background:var(--pole);font-size:16px;font-weight:400}
 dialog ol{margin:8px 0 0;padding-left:20px}
 dialog .guziki{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 dialog .blad{min-height:20px;margin-top:10px}
-#toast{position:fixed;left:24px;bottom:24px;z-index:20;padding:14px 18px;border-radius:8px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 48px)}
+#toast{position:fixed;left:var(--brzeg);bottom:24px;z-index:20;padding:14px 18px;border-radius:3px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 48px)}
 #dolne{display:none}
 .uwaga{padding:12px 24px;background:light-dark(#fff4c2,#4a3d00);font-weight:500}
 
 @media (max-width:1200px){
-  body:not(.szuflada) #menu{display:none}
-  body.szuflada #zaslona{display:block}
-  main{margin-left:0}
+  :root{--brzeg:24px}
+  #menu a:nth-child(n+5){display:none}
+  #wiecej{display:flex;flex-wrap:wrap;gap:0 24px;padding:12px var(--brzeg) 32px;border-top:1px solid var(--line)}
+  #wiecej a{padding:10px 0;font-weight:500}
 }
-@media (max-width:1050px){
+@media (max-width:1100px){
   .ogladam{grid-template-columns:minmax(0,1fr)}
   .panel .srodek{max-height:none}
 }
 @media (max-width:700px){
-  header{padding:0 8px;gap:4px}
-  .szukaj{display:none}
-  #lupa{display:grid}
-  header.szuka .lewa,header.szuka .prawa{display:none}
-  header.szuka .szukaj{display:flex;flex:1}
-  #dodaj span,#dodaj{padding:0 12px}
-  main{padding:0 12px 96px}
-  .tematy{margin:0 -12px;padding:8px 12px;gap:8px}
-  .siatka{grid-template-columns:minmax(0,1fr);gap:20px}
-  .siatka .kadr{margin:0 -12px;border-radius:0}
-  .ogladam{padding-top:0}
-  .ekran{margin:0 -12px;border-radius:0}
-  .kanal{gap:16px;padding-top:16px}
-  .kanal .av{width:72px;height:72px;font-size:30px}
-  .kanal h1{font-size:24px;line-height:30px}
-  .zeszyt article{grid-template-columns:120px minmax(0,1fr)}
-  .p{min-height:40px}
-  #toast{left:12px;bottom:72px}
-  #dolne{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);height:56px;background:var(--bg);border-top:1px solid var(--line)}
-  #dolne a,#dolne button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:14px}
+  :root{--brzeg:16px}
+  header{height:56px;gap:8px}
+  .logo{font-size:20px}
+  header.szuka .logo,#menu,#dodaj{display:none}
+  .tytul{margin:8px 0 10px;font-size:58px}
+  .tematy{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--brzeg)) 16px;padding:0 var(--brzeg)}
+  .czasy h2,.wieczor h2{font-size:22px;line-height:26px}
+  .czasy{gap:20px}
+  .czasy .film,.lista-f .film,.wieczor .film:not(:first-of-type){display:grid;grid-template-columns:82px minmax(0,1fr);gap:0 12px;padding:11px 0 14px}
+  .czasy .film .ile,.lista-f .film .ile,.wieczor .film:not(:first-of-type) .ile{flex-direction:column;gap:2px;font-size:14px}
+  .film b{font-size:44px}
+  .film h3{margin-top:0;font-size:17px}
+  .wieczor .film:first-of-type h3{font-size:28px;line-height:31px}
+  .lista-f{gap:0}
+  .ogladam{padding-top:0;gap:24px}
+  .ekran{margin:0 calc(-1*var(--brzeg))}
+  .ogladam h1{font-size:28px;line-height:31px}
+  .naglowek h1,.kanal h1{font-size:42px;line-height:44px}
+  .kanal{gap:16px;padding-top:12px}
+  .kanal .av{width:64px;height:64px;font-size:28px}
+  .zeszyt article{grid-template-columns:82px minmax(0,1fr)}
+  .zeszyt .ile{flex-direction:column;gap:2px;font-size:14px}
+  .zeszyt .ile b{font-size:44px}
+  body{padding-bottom:64px}
+  #toast{bottom:80px}
+  #dolne{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:light-dark(#111,#23272d);color:#fff}
+  #dolne a,#dolne button{display:grid;place-items:center;font-size:15px}
+  #dolne [aria-current=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 }
 </style>
 </head>
@@ -215,19 +241,17 @@ dialog .blad{min-height:20px;margin-top:10px}
 <p class="uwaga" id="zPliku" hidden>Strona działa z pliku na dysku, więc YouTube zablokuje odtwarzanie. Po wgraniu na GitHub Pages wszystko ruszy.</p>
 
 <header id="gora">
-  <div class="lewa">
-    <button class="ikona" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <a class="logo" href="#" aria-label="MyTube, strona główna"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#065fd4"/><path d="M11 10h3.500v12H11zM17.500 10H21v12h-3.500z" fill="#fff"/></svg>MyTube</a>
-  </div>
+  <a class="logo" href="#" aria-label="MyTube, strona główna"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#065fd4"/><path d="M11 10h3.500v12H11zM17.500 10H21v12h-3.500z" fill="#fff"/></svg>MyTube</a>
+  <nav id="menu" aria-label="Menu"></nav>
   <form class="szukaj" id="formSzukaj" role="search"><input id="szukaj" type="search" placeholder="Szukaj" aria-label="Szukaj" autocomplete="off"><button type="submit" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
   <div class="prawa">
     <button class="ikona" id="lupa" type="button" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
-    <button class="p" id="dodaj" type="button">+ Dodaj</button>
+    <button class="p" id="dodaj" type="button">Dodaj film</button>
     <button class="ikona" id="ustaw" type="button" aria-label="Ustawienia"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
 </header>
-<nav id="menu" aria-label="Menu"></nav><div id="zaslona"></div>
 <main id="tresc"></main>
+<nav id="wiecej" aria-label="Więcej"></nav>
 <nav id="dolne" aria-label="Skróty"></nav>
 <div id="toast" role="status" hidden></div>
 
@@ -315,12 +339,22 @@ const trwa = f => !stan.gotowe[f.id] && stan.czas[f.id] > 10;
 const naPolce = () => wszystkie().filter(f => !f.zPamieci);
 
 const avatar = (n, a) => `<span class="av" style="background:${barwa(n)}" aria-hidden="true">${esc(String(n).trim()[0] || "?")}${a ? `<img src="${esc(a)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
-const kadr = f => `<div class="kadr"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${f.sek ? `<span class="czas">${zegar(f.sek)}</span>` : ""}${trwa(f) && f.sek ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}</div>`;
+/* Długość filmu: do godziny w minutach, dłużej jako godziny */
+const minuty = f => Math.max(1, Math.round(f.sek / 60));
+const ile = f => { if (!f.sek) return `<span class="ile">Film</span>`; const m = minuty(f); return `<span class="ile"><b>${m < 60 ? m : Math.floor(m/60) + ":" + String(m%60).padStart(2,"0")}</b>${m < 60 ? "min" : "godz."}</span>`; };
 const kafelek = f => {
-  const k = f.k && kanal(f.k), info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d)].filter(Boolean).join(" • ");
-  return `<a class="film${stan.gotowe[f.id] ? " gotowy" : ""}" href="#film-${f.id}">${kadr(f)}<div class="dol">${avatar(f.a, k && k.a)}<div><h3>${esc(f.tytul)}</h3><p>${esc(f.a)}</p>${stan.gotowe[f.id] ? "<p>Obejrzane</p>" : info ? `<p>${info}</p>` : ""}</div></div></a>`;
+  const info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d)].filter(Boolean).join(", "), t = trwa(f) && f.sek, zostalo = t && Math.max(1, Math.round((f.sek - stan.czas[f.id]) / 60));
+  return `<a class="film${stan.gotowe[f.id] ? " gotowy" : ""}" href="#film-${f.id}">${ile(f)}<div>${t ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}<h3>${esc(f.tytul)}</h3><p>${esc(f.a)}</p>${stan.gotowe[f.id] ? `<p class="stan">Obejrzane</p>` : t ? `<p class="stan">Zostało ${zostalo < 60 ? "" : Math.floor(zostalo/60) + " godz. "}${zostalo % 60} min</p>` : f.o ? `<p>${esc(f.o)}</p>` : info ? `<p>${info}</p>` : ""}</div></a>`;
 };
-const siatka = w => `<div class="siatka">${w.map(kafelek).join("")}</div>`;
+const lista = w => `<div class="lista-f">${w.map(kafelek).join("")}</div>`;
+/* Filmy podzielone według tego, ile masz czasu. Najdłuższe idą do niebieskiego bloku. */
+const GRUPY = [["Kwadrans", 20], ["Do godziny", 60], ["Do dwóch godzin", 120], ["Cały wieczór", Infinity]];
+const wedlugCzasu = (w, gora, dol) => {
+  const g = GRUPY.map(([n, max], i) => [n, w.filter(f => f.sek && minuty(f) <= max && (!i || minuty(f) > GRUPY[i-1][1])).sort((a, b) => a.sek - b.sek)]);
+  g.splice(3, 0, ["Bez podanej długości", w.filter(f => !f.sek)]);
+  const wieczor = g.pop()[1];
+  return `<div class="dzis${wieczor.length ? " z-wieczorem" : ""}"><div>${gora}<div class="czasy">${g.filter(x => x[1].length).map(([n, l]) => `<section><h2>${n}</h2>${l.map(kafelek).join("")}</section>`).join("")}</div>${dol}</div>${wieczor.length ? `<section class="wieczor"><h2>Cały wieczór</h2>${wieczor.map(kafelek).join("")}</section>` : ""}</div>`;
+};
 const pusto = (h, p, g = "") => `<div class="pusto"><h2>${h}</h2><p class="szary">${p}</p>${g}</div>`;
 
 /* Zestaw na dziś: te same 12 filmów przez cały dzień, po trochu z każdego tematu */
@@ -334,45 +368,35 @@ const zestaw = () => {
 };
 
 /* ================= menu ================= */
-const IK = {
-  dom:'<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>', czas:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>', notatka:'<path d="M6 3.500h12v17H6zM9 8h6M9 12h6M9 16h3"/>',
-  plus:'<path d="M12 5v14M5 12h14"/>', ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', kanaly:'<path d="M4 9h16v11H4zM6.500 5.500h11"/>'};
-const ik = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 function menu(gdzie) {
-  const w = wszystkie(), p = (h, i, n, ile) => `<a href="#${h}" aria-current="${gdzie === h}">${i}<span>${esc(n)}</span>${ile ? `<small>${ile}</small>` : ""}</a>`;
-  $("menu").innerHTML = `<div>${p("", ik("dom"), "Główna")}${p("kanaly", ik("kanaly"), "Kanały", kanaly().length)}</div>
-  <div><h2>Ty</h2>${p("trwa", ik("czas"), "W trakcie", w.filter(trwa).length)}${p("notatki", ik("notatka"), "Notatki", new Set([...Object.keys(stan.notatki), ...Object.keys(stan.podsum)]).size)}${p("moje", ik("plus"), "Dodane przeze mnie", stan.moje.length)}${p("obejrzane", ik("ok"), "Obejrzane", Object.keys(stan.gotowe).length)}</div>
-  <div><h2>Kanały</h2>${kanaly().map(k => p("kanal-" + k.id, avatar(k.n, k.a), k.n)).join("")}</div>`;
-  $("dolne").innerHTML = `<a href="#">${ik("dom")}Główna</a><a href="#kanaly">${ik("kanaly")}Kanały</a><button type="button" data-dodaj>${ik("plus")}Dodaj</button><a href="#notatki">${ik("notatka")}Notatki</a>`;
+  const w = wszystkie(), p = (h, n, ile) => `<a href="#${h}" aria-current="${gdzie === h}">${n}${ile ? `&nbsp;<small>${ile}</small>` : ""}</a>`;
+  const glowne = p("", "Na dziś") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), p("moje", "Dodane", stan.moje.length), p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
+  $("menu").innerHTML = glowne + reszta;
+  $("wiecej").innerHTML = reszta;
+  $("dolne").innerHTML = `${p("", "Na dziś")}${p("kanaly", "Kanały")}<button type="button" data-dodaj>Dodaj</button>${p("notatki", "Notatki")}`;
 }
 
 /* ================= listy ================= */
 let temat = "Wszystko", fraza = "";
-const FILTRY = () => ["Wszystko", ...TEMATY, "Po polsku", "Do 20 min", "Ponad godzinę"];
-const pasuje = f => temat === "Wszystko" || (temat === "Po polsku" ? f.j === "pl" : temat === "Do 20 min" ? f.sek > 0 && f.sek <= 1200 : temat === "Ponad godzinę" ? f.sek > 3600 : f.t === temat);
+const FILTRY = () => ["Wszystko", ...TEMATY, "Po polsku"];
+const pasuje = f => temat === "Wszystko" || (temat === "Po polsku" ? f.j === "pl" : f.t === temat);
 const chipy = () => `<div class="tematy" role="group" aria-label="Tematy">${FILTRY().map(t => `<button type="button" data-temat="${esc(t)}" aria-pressed="${t === temat}">${esc(t)}</button>`).join("")}</div>`;
 
 function glowna() {
-  let h = chipy();
-  if (temat === "Wszystko") {
-    const w = wszystkie().filter(trwa).slice(0, 4), dzis = zestaw();
-    if (w.length) h += `<div class="naglowek"><h2>Oglądaj dalej</h2></div>${siatka(w)}<div class="naglowek"><h2>Na dziś</h2></div>`;
-    h += siatka(dzis) + `<p class="koniec">To wszystko na dziś: ${dzis.length} ${odm(dzis.length,"film","filmy","filmów")}. Jutro będzie inny zestaw.</p>`;
-  } else {
-    const w = naPolce().filter(pasuje);
-    h += w.length ? siatka(w) + `<p class="koniec">Koniec listy: ${w.length} ${odm(w.length,"film","filmy","filmów")}.</p>` : pusto("Pusto", "Nie ma jeszcze filmów w tym temacie.");
-  }
-  $("tresc").innerHTML = h;
+  const dzis = temat === "Wszystko", w = dzis ? zestaw() : naPolce().filter(pasuje), zaczete = dzis ? wszystkie().filter(trwa).slice(0, 4) : [];
+  const gora = `<h1 class="tytul">Ile masz dziś czasu?</h1>${chipy()}${zaczete.length ? `<div class="naglowek"><h2>Oglądaj dalej</h2></div>${lista(zaczete)}<div class="naglowek"><h2>Na dziś</h2></div>` : ""}`;
+  const n = `${w.length} ${odm(w.length,"film","filmy","filmów")}`;
+  $("tresc").innerHTML = w.length ? wedlugCzasu(w, gora, `<p class="koniec">${dzis ? `To wszystko na dziś: ${n}. Jutro będzie inny zestaw.` : `Koniec listy: ${n}.`}</p>`) : gora + pusto("Pusto", "Nie ma tu teraz filmów.");
   document.querySelector(".tematy [aria-pressed=true]")?.scrollIntoView({block:"nearest", inline:"center"});
 }
 function wyniki() {
   const s = prosto(fraza).split(/\s+/).filter(Boolean);
   const w = naPolce().filter(f => { const t = prosto([f.tytul, f.a, f.o, f.t].join(" ")); return s.every(x => t.includes(x)); });
   const k = kanaly().filter(x => { const t = prosto(x.n + " " + (x.o || "")); return s.every(y => t.includes(y)); });
-  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? siatka(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
+  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
 }
 const listaKanalow = () => { $("tresc").innerHTML = `<div class="naglowek"><h1>Kanały</h1><button class="p" type="button" data-dodaj>Dodaj kanał</button></div>` + [...TEMATY, ""].map(t => { const w = kanaly().filter(k => (k.t || "") === t); return w.length ? `<div class="naglowek"><h2>${t || "Dodane przeze mnie"}</h2></div>${w.map(k => `<a class="wlasciciel" style="padding:10px 0" href="#kanal-${k.id}">${avatar(k.n, k.a)}<span>${esc(k.n)}<br><span class="szary" style="font-size:14px;font-weight:400">${esc(k.o || "")}</span></span></a>`).join("")}` : ""; }).join(""); };
-const prostaLista = (tytul, w, brak) => { $("tresc").innerHTML = `<div class="naglowek"><h1>${tytul}</h1></div>` + (w.length ? siatka(w) : pusto("Jeszcze nic", brak)); };
+const prostaLista = (tytul, w, brak) => { $("tresc").innerHTML = `<div class="naglowek"><h1>${tytul}</h1></div>` + (w.length ? lista(w) : pusto("Jeszcze nic", brak)); };
 
 /* ================= YouTube ================= */
 let api = null;
@@ -408,7 +432,7 @@ async function stronaKanalu(id) {
   const pokaz = (info = "") => {
     const l = obiekt(schowek[k.id])[zakladkaKanalu], zListy = l ? l.f.map(([i, tytul]) => znajdz(i) || pelny({id:i, tytul, k:k.u})) : [];
     const w = zakladkaKanalu === "wybrane" ? wybrane : zListy.length ? zListy : wybrane;
-    $("odcinki").innerHTML = info + (w.length ? siatka(w) : pusto("Brak filmów", "Spróbuj za chwilę.")) + (w.length && zakladkaKanalu !== "wybrane" ? `<p class="koniec">${zListy.length ? "Koniec listy. Pokazuję tylko długie odcinki, bez Shortsów." : ""}</p>` : "");
+    $("odcinki").innerHTML = info + (w.length ? lista(w) : pusto("Brak filmów", "Spróbuj za chwilę.")) + (w.length && zakladkaKanalu !== "wybrane" ? `<p class="koniec">${zListy.length ? "Koniec listy. Pokazuję tylko długie odcinki, bez Shortsów." : ""}</p>` : "");
   };
   $("tresc").innerHTML = `<div class="kanal">${avatar(k.n, k.a)}<div><h1>${esc(k.n)}</h1><p class="szary">${esc(k.o || "")}</p>${stan.kanaly.some(x => x.id === k.id) ? `<button class="p" style="margin-top:12px" type="button" id="usunKanal" data-id="${k.id}">Usuń kanał</button>` : ""}</div></div>
   <div class="zakladki" role="tablist">${[["nowe","Najnowsze"],["popularne","Popularne"],...(wybrane.length ? [["wybrane","Wybrane"]] : [])].map(([z, n]) => `<button type="button" role="tab" data-zakladka="${z}" aria-selected="${z === zakladkaKanalu}">${n}</button>`).join("")}</div><div id="odcinki"></div>`;
@@ -432,13 +456,13 @@ const zatrzymaj = () => { try { zapamietaj(); } catch {} zniszcz(); teraz = null
 const napis = (h, p, g = "") => { const e = $("ekran"); if (e) e.innerHTML = `<div class="napis"><h2>${h}</h2><p>${p}</p>${g}</div>`; };
 const guzikYT = id => `<a class="p" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Otwórz na YouTube</a>`;
 const status = () => { const g = $("obejrzane"); if (g) { const t = !!stan.gotowe[teraz]; g.setAttribute("aria-pressed", t); g.textContent = t ? "Obejrzane" : "Oznacz jako obejrzane"; } };
-const skocz = s => { if (gracz && gracz.seekTo) { gracz.seekTo(s, true); try { gracz.playVideo(); } catch {} if (innerWidth <= 1050) scrollTo({top:0, behavior:"smooth"}); } };
+const skocz = s => { if (gracz && gracz.seekTo) { gracz.seekTo(s, true); try { gracz.playVideo(); } catch {} if (innerWidth <= 1100) scrollTo({top:0, behavior:"smooth"}); } };
 
 function film(id, od) {
   const f = znajdz(id), nr = wejscie;
   if (!f) { $("tresc").innerHTML = pusto("Nie ma tego filmu", "Możesz go dodać linkiem z YouTube.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`); return; }
   teraz = id; edycja = -1; document.title = f.tytul + " - MyTube";
-  const k = f.k && kanal(f.k), info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d), f.t].filter(Boolean).join(" • ");
+  const k = f.k && kanal(f.k), info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d), f.t].filter(Boolean).join(", ");
   panel = stan.podsum[id] || prace[id] ? "podsum" : stan.notatki[id] ? "notatki" : panel;
   $("tresc").innerHTML = `<div class="ogladam"><div>
     <div class="ekran" id="ekran"><div class="napis"><p>Wczytuję film</p></div></div>
@@ -508,7 +532,7 @@ const mdFilmu = id => {
 };
 function zeszyt() {
   const ids = [...new Set([...Object.keys(stan.notatki), ...Object.keys(stan.podsum)])];
-  $("tresc").innerHTML = `<div class="zeszyt"><div class="naglowek"><h1>Notatki</h1>${ids.length ? `<button class="p" type="button" id="kopiujWszystko">Kopiuj wszystko</button>` : ""}</div>${ids.length ? ids.map(id => { const f = znajdz(id) || {id, tytul:"Film", a:""}, n = stan.notatki[id] || []; return `<article><a href="#film-${id}">${kadr(f)}</a><div><h3><a href="#film-${id}">${esc(f.tytul)}</a></h3><p class="szary">${esc(f.a)}</p>${n.map(x => `<div class="wpis">${x.t === null ? "" : `<a class="minuta" href="#film-${id}@${Math.floor(x.t)}">${zegar(x.t)}</a>`}<p>${esc(x.tekst)}</p></div>`).join("")}${stan.podsum[id] ? `<div class="wpis"><p>${esc(stan.podsum[id].skrot)}</p></div>` : ""}</div></article>`; }).join("") : pusto("Jeszcze nic", "Otwórz film i zapisz pierwszą notatkę. Tu zbiorą się wszystkie, razem z podsumowaniami.")}</div>`;
+  $("tresc").innerHTML = `<div class="zeszyt"><div class="naglowek"><h1>Notatki</h1>${ids.length ? `<button class="p" type="button" id="kopiujWszystko">Kopiuj wszystko</button>` : ""}</div>${ids.length ? ids.map(id => { const f = znajdz(id) || {id, tytul:"Film", a:""}, n = stan.notatki[id] || []; return `<article><a href="#film-${id}">${ile(f)}</a><div><h3><a href="#film-${id}">${esc(f.tytul)}</a></h3><p class="szary">${esc(f.a)}</p>${n.map(x => `<div class="wpis">${x.t === null ? "" : `<a class="minuta" href="#film-${id}@${Math.floor(x.t)}">${zegar(x.t)}</a>`}<p>${esc(x.tekst)}</p></div>`).join("")}${stan.podsum[id] ? `<div class="wpis"><p>${esc(stan.podsum[id].skrot)}</p></div>` : ""}</div></article>`; }).join("") : pusto("Jeszcze nic", "Otwórz film i zapisz pierwszą notatkę. Tu zbiorą się wszystkie, razem z podsumowaniami.")}</div>`;
 }
 
 /* ================= panel: podsumowanie ================= */
@@ -652,9 +676,7 @@ document.addEventListener("click", e => {
   if (c("#podsumuj")) return podsumuj(teraz);
   if (c("#przerwij")) { prace[teraz] && prace[teraz].stop && prace[teraz].stop.abort(); return; }
   if (c("[data-nlm]")) { kopiuj("https://www.youtube.com/watch?v=" + teraz, "Link skopiowany. Wklej go w NotebookLM jako źródło."); return; }
-  if (c("#burger")) { innerWidth <= 1200 ? document.body.classList.toggle("szuflada") : document.body.classList.toggle("zwin"); return; }
   if (c("#lupa")) { $("gora").classList.add("szuka"); return $("szukaj").focus(); }
-  if (c("#zaslona") || c("#menu a")) document.body.classList.remove("szuflada");
   if (c(".logo")) { temat = "Wszystko"; fraza = ""; $("szukaj").value = ""; if (!location.hash) { trasa(); scrollTo(0, 0); } }
 });
 document.addEventListener("submit", e => {
@@ -666,13 +688,13 @@ document.addEventListener("submit", e => {
   const f = znajdz(teraz); stan.meta[teraz] = stan.meta[teraz] || {tytul:f.tytul, a:f.a, k:f.k, sek:f.sek};
   zapisz(); rysujPanel(); $("notatka").focus();
 });
-document.addEventListener("keydown", e => { if (e.target.id === "notatka" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === "Escape") { $("gora").classList.remove("szuka"); document.body.classList.remove("szuflada"); } });
+document.addEventListener("keydown", e => { if (e.target.id === "notatka" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === "Escape") { $("gora").classList.remove("szuka"); } });
 $("formSzukaj").onsubmit = e => { e.preventDefault(); fraza = $("szukaj").value.trim(); $("gora").classList.remove("szuka"); $("szukaj").blur(); fraza ? idz("szukaj") : idz(""); };
 $("szukaj").onblur = () => setTimeout(() => $("gora").classList.remove("szuka"), 200);
 
 /* ================= adresy ================= */
 function trasa() {
-  wejscie++; zatrzymaj(); document.body.classList.remove("szuflada"); document.title = "MyTube";
+  wejscie++; zatrzymaj(); document.title = "MyTube";
   const h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^film-([\w-]{11})(?:@(\d+))?$/), k = h.match(/^kanal-(UC[\w-]{22})$/);
   menu(h); scrollTo(0, 0);
   if (m) return film(m[1], m[2] ? Number(m[2]) : undefined);
@@ -680,7 +702,7 @@ function trasa() {
   if (h === "kanaly") return listaKanalow();
   if (h === "notatki") return zeszyt();
   if (h === "trwa") return prostaLista("W trakcie", wszystkie().filter(trwa), "Zaczęte filmy zapamiętają tu miejsce, w którym skończysz.");
-  if (h === "moje") return prostaLista("Dodane przeze mnie", wszystkie().filter(f => f.moj), "Kliknij „+ Dodaj” i wklej link z YouTube.");
+  if (h === "moje") return prostaLista("Dodane przeze mnie", wszystkie().filter(f => f.moj), "Kliknij „Dodaj film” i wklej link z YouTube.");
   if (h === "obejrzane") return prostaLista("Obejrzane", wszystkie().filter(f => stan.gotowe[f.id]), "Obejrzane filmy zbierają się tutaj.");
   if (h === "szukaj" && fraza) return wyniki();
   glowna();
