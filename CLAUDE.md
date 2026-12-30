@@ -17,7 +17,7 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 - `CLAUDE.md`: ten opis.
 
 ## Jak dodać film
-W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
+W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `o` to 2-3 zdania o tym, o czym jest cały film, tylko na podstawie sprawdzonego źródła. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
 
 ## Jak dodać kanał
 W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie przyciskiem „Dodaj film”, ale tylko w jednej przeglądarce.

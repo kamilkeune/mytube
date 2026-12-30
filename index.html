@@ -93,6 +93,7 @@ main{padding:0 var(--brzeg) 72px}
 .film h3{margin-top:6px;font-size:18px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
 .film:hover h3{text-decoration:underline;text-underline-offset:3px}
 .film p{margin-top:4px;font-size:15px;line-height:21px;color:var(--soft)}
+.film .o{margin-top:8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
 .film .stan{color:var(--ink);font-weight:600}
 .postep{display:block;height:4px;margin:8px 0 10px;background:var(--chip2)}
 .postep i{display:block;height:100%;background:var(--akcent)}
@@ -342,9 +343,13 @@ const avatar = (n, a) => `<span class="av" style="background:${barwa(n)}" aria-h
 /* Długość filmu: do godziny w minutach, dłużej jako godziny */
 const minuty = f => Math.max(1, Math.round(f.sek / 60));
 const ile = f => { if (!f.sek) return `<span class="ile">Film</span>`; const m = minuty(f); return `<span class="ile"><b>${m < 60 ? m : Math.floor(m/60) + ":" + String(m%60).padStart(2,"0")}</b>${m < 60 ? "min" : "godz."}</span>`; };
+/* O czym jest film: z filmy.js albo z gotowego podsumowania */
+const opis = f => f.o || (stan.podsum[f.id] || {}).skrot || "";
+const dlugo = s => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m/60)} godz.${m%60 ? ` ${m%60} min` : ""}`; };
 const kafelek = f => {
   const info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d)].filter(Boolean).join(", "), t = trwa(f) && f.sek, zostalo = t && Math.max(1, Math.round((f.sek - stan.czas[f.id]) / 60));
-  return `<a class="film${stan.gotowe[f.id] ? " gotowy" : ""}" href="#film-${f.id}">${ile(f)}<div>${t ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}<h3>${esc(f.tytul)}</h3><p>${esc(f.a)}</p>${stan.gotowe[f.id] ? `<p class="stan">Obejrzane</p>` : t ? `<p class="stan">Zostało ${zostalo < 60 ? "" : Math.floor(zostalo/60) + " godz. "}${zostalo % 60} min</p>` : f.o ? `<p>${esc(f.o)}</p>` : info ? `<p>${info}</p>` : ""}</div></a>`;
+  const o = opis(f);
+  return `<a class="film${stan.gotowe[f.id] ? " gotowy" : ""}" href="#film-${f.id}">${ile(f)}<div>${t ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}<h3>${esc(f.tytul)}</h3><p>${esc(f.a)}</p>${stan.gotowe[f.id] ? `<p class="stan">Obejrzane</p>` : t ? `<p class="stan">Zostało ${dlugo(zostalo * 60)}</p>` : ""}${o ? `<p class="o">${esc(o)}</p>` : info ? `<p>${info}</p>` : ""}</div></a>`;
 };
 const lista = w => `<div class="lista-f">${w.map(kafelek).join("")}</div>`;
 /* Filmy podzielone według tego, ile masz czasu. Najdłuższe idą do niebieskiego bloku. */
@@ -462,7 +467,7 @@ function film(id, od) {
   const f = znajdz(id), nr = wejscie;
   if (!f) { $("tresc").innerHTML = pusto("Nie ma tego filmu", "Możesz go dodać linkiem z YouTube.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`); return; }
   teraz = id; edycja = -1; document.title = f.tytul + " - MyTube";
-  const k = f.k && kanal(f.k), info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d), f.t].filter(Boolean).join(", ");
+  const k = f.k && kanal(f.k), info = [f.sek && dlugo(f.sek), f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d), f.t].filter(Boolean).join(", ");
   panel = stan.podsum[id] || prace[id] ? "podsum" : stan.notatki[id] ? "notatki" : panel;
   $("tresc").innerHTML = `<div class="ogladam"><div>
     <div class="ekran" id="ekran"><div class="napis"><p>Wczytuję film</p></div></div>
