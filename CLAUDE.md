@@ -19,6 +19,9 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 ## Jak dodać film
 W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, z, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `z` to kilka słów po polsku (do 45 znaków), o czym to jest. `o` to 2-3 zdania o tym, o czym jest cały film, tylko na podstawie sprawdzonego źródła. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
 
+## Jak dodać projekt albo film do projektu
+Zakładka „Projekty” zbiera filmy do tego, do konkretnego przygotowania. Tematy przychodzą jako hasła do wyszukania, filmy trzeba znaleźć i sprawdzić. W `filmy.js`: nowy projekt to linia w `PROJEKTY` `{id, n, hasla}`, a film to zwykła linia w `FILMY` z `p` (id projektu), `h` (lista tematów z `hasla`) i `j` (`pl` albo `en`), bez `t`. Na jeden temat 2-6 filmów, najlepszy pierwszy. Przy cenach i prowizjach liczy się data. Filmy z projektów nie wchodzą do „Na dziś”, ale widać je w szukaniu.
+
 ## Jak dodać kanał
 W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie przyciskiem „Dodaj film”, ale tylko w jednej przeglądarce.
 

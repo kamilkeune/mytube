@@ -112,6 +112,9 @@ main{padding:0 var(--brzeg) 72px}
 .film.gotowy .ile{color:var(--soft)}
 .film.gotowy .foto img{opacity:.5}
 .wiecej{margin-top:20px}
+.hasla{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.hasla .p{flex:none}
+.hasla small{font-size:14px;font-weight:500;opacity:.75}
 .naglowek{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 8px}
 .naglowek h1{font-size:52px;line-height:54px;font-weight:800;font-stretch:75%;letter-spacing:-.02em}
 .naglowek h2{font-size:26px;line-height:30px;font-weight:700;font-stretch:85%}
@@ -217,6 +220,7 @@ dialog .blad{min-height:20px;margin-top:10px}
   .czas button{min-height:62px;padding:8px 14px;font-size:21px;line-height:23px}
   .czas button small{font-size:14px;line-height:18px}
   .temat{margin:6px 0 0}
+  .hasla{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1*var(--brzeg));padding:3px var(--brzeg)}
   .lista-f,.lista-f.trzy{grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
   .film{padding:12px 0 2px;border-top:1px solid var(--line)}
   .film>a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:start}
@@ -235,7 +239,7 @@ dialog .blad{min-height:20px;margin-top:10px}
   .zeszyt .ile b{font-size:44px}
   body{padding-bottom:64px}
   #toast{bottom:80px}
-  #dolne{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(4,1fr);height:64px;background:light-dark(#111,#23272d);color:#fff}
+  #dolne{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,auto);height:64px;background:light-dark(#111,#23272d);color:#fff}
   #dolne a,#dolne button{display:grid;place-items:center;font-size:15px}
   #dolne [aria-current=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 }
@@ -284,7 +288,7 @@ dialog .blad{min-height:20px;margin-top:10px}
 <script src="filmy.js"></script>
 <script>
 {
-const {TEMATY = [], KANALY = [], FILMY = []} = window.MYTUBE || {};
+const {TEMATY = [], KANALY = [], PROJEKTY = [], FILMY = []} = window.MYTUBE || {};
 const SHORT_MAX = 180, NA_DZIS = 12, SWIEZE = 6 * 3600e3;
 const MODELE = ["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite","gemini-flash-latest"];
 
@@ -373,16 +377,16 @@ const zestaw = () => {
 /* ================= menu ================= */
 function menu(gdzie) {
   const w = wszystkie(), p = (h, n, ile) => `<a href="#${h}" aria-current="${gdzie === h}">${n}${ile ? `&nbsp;<small>${ile}</small>` : ""}</a>`;
-  const glowne = p("", "Na dziś") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), p("moje", "Dodane", stan.moje.length), p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
+  const glowne = p("", "Na dziś") + p("projekty", "Projekty") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), p("moje", "Dodane", stan.moje.length), p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
   $("menu").innerHTML = glowne + reszta;
   $("wiecej").innerHTML = reszta;
-  $("dolne").innerHTML = `${p("", "Na dziś")}${p("kanaly", "Kanały")}<button type="button" data-dodaj>Dodaj</button>${p("notatki", "Notatki")}`;
+  $("dolne").innerHTML = `${p("", "Na dziś")}${p("projekty", "Projekty")}${p("kanaly", "Kanały")}<button type="button" data-dodaj>Dodaj</button>${p("notatki", "Notatki")}`;
 }
 
 /* ================= listy ================= */
 let temat = "Wszystko", fraza = "";
 const FILTRY = () => ["Wszystko", ...TEMATY, "Po polsku"];
-const pasuje = f => temat === "Wszystko" || (temat === "Po polsku" ? f.j === "pl" : f.t === temat);
+const pasuje = f => !f.p && (temat === "Wszystko" || (temat === "Po polsku" ? f.j === "pl" : f.t === temat));
 const NARAZ = 3;
 let ileCzasu = czytaj("mytube-czas"), pokazane = NARAZ;
 
@@ -399,9 +403,24 @@ function glowna() {
   ${zaczete.length ? `<div class="naglowek" style="margin-top:44px"><h2>Dokończ</h2></div>${lista(zaczete, true)}` : ""}
   ${dzis ? `<p class="koniec">Na dziś jest ${n(w.length)}. Jutro będą inne.</p>` : ""}`;
 }
+/* Filmy do projektów: wybierasz projekt i temat, dalej najwyżej 3 filmy naraz */
+let wybor = obiekt(czytaj("mytube-projekt"));
+function projekty() {
+  const pr = PROJEKTY.find(x => x.id === wybor.id) || PROJEKTY[0];
+  if (!pr) { $("tresc").innerHTML = `<div class="naglowek"><h1>Projekty</h1></div>` + pusto("Jeszcze nic", "Napisz do Claude, do czego się przygotowujesz."); return; }
+  const w = FILMY.filter(f => f.p === pr.id), h = pr.hasla.includes(wybor.haslo) ? wybor.haslo : "";
+  const l = w.filter(f => !h || f.h.includes(h)).map(pelny).sort((a, b) => !!stan.gotowe[a.id] - !!stan.gotowe[b.id]), zostalo = l.length - pokazane;
+  const chip = (dane, n, ten, ile) => `<button class="p" type="button" ${dane} aria-pressed="${ten}">${esc(n)}${ile ? ` <small>${ile}</small>` : ""}</button>`;
+  $("tresc").innerHTML = `<div class="naglowek"><h1>${esc(pr.n)}</h1></div>
+  ${PROJEKTY.length > 1 ? `<div class="hasla" role="group" aria-label="Projekt">${PROJEKTY.map(x => chip(`data-projekt="${esc(x.id)}"`, x.n, x === pr)).join("")}</div>` : ""}
+  <div class="hasla" role="group" aria-label="Temat">${chip(`data-haslo=""`, "Wszystko", !h, w.length)}${pr.hasla.map(x => chip(`data-haslo="${esc(x)}"`, x, x === h, w.filter(f => f.h.includes(x)).length)).join("")}</div>
+  ${l.length ? lista(l.slice(0, pokazane), true) : pusto("Pusto", "Nie ma jeszcze filmów w tym temacie.")}
+  ${zostalo > 0 ? `<button class="p wiecej" type="button" id="wiecejFilmow">Pokaż jeszcze ${Math.min(NARAZ, zostalo)}</button>` : ""}`;
+  document.querySelectorAll(".hasla [aria-pressed=true]").forEach(b => { const r = b.parentElement; r.scrollLeft = b.offsetLeft - r.offsetLeft - 16; });
+}
 function wyniki() {
   const s = prosto(fraza).split(/\s+/).filter(Boolean);
-  const w = naPolce().filter(f => { const t = prosto([f.tytul, f.z, f.a, f.o, f.t].join(" ")); return s.every(x => t.includes(x)); });
+  const w = naPolce().filter(f => { const t = prosto([f.tytul, f.z, f.a, f.o, f.t, ...(f.h || [])].join(" ")); return s.every(x => t.includes(x)); });
   const k = kanaly().filter(x => { const t = prosto(x.n + " " + (x.o || "")); return s.every(y => t.includes(y)); });
   $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
 }
@@ -765,7 +784,11 @@ document.addEventListener("click", e => {
   if (c("[data-dodaj]") || c("#dodaj")) return otworzDodaj();
   if (c("[data-ustaw]") || c("#ustaw")) return otworzUstaw();
   if (g = c("[data-czas]")) { ileCzasu = Number(g.dataset.czas); pisz("mytube-czas", ileCzasu); pokazane = NARAZ; glowna(); document.querySelector(`[data-czas="${ileCzasu}"]`)?.focus({preventScroll:true}); return; }
-  if (c("#wiecejFilmow")) { const od = pokazane; pokazane += NARAZ; glowna(); document.querySelectorAll(".trzy .film>a")[od]?.focus({preventScroll:true}); return; }
+  if (g = c("[data-projekt],[data-haslo]")) {
+    const {projekt, haslo} = g.dataset; wybor = projekt ? {id:projekt} : {...wybor, haslo}; pisz("mytube-projekt", wybor); pokazane = NARAZ; projekty();
+    document.querySelector(projekt ? "[data-projekt][aria-pressed=true]" : "[data-haslo][aria-pressed=true]")?.focus({preventScroll:true}); return;
+  }
+  if (c("#wiecejFilmow")) { const od = pokazane; pokazane += NARAZ; location.hash === "#projekty" ? projekty() : glowna(); document.querySelectorAll(".trzy .film>a")[od]?.focus({preventScroll:true}); return; }
   if (g = c("[data-zakladka]")) { zakladkaKanalu = g.dataset.zakladka; return trasa(); }
   if (g = c("[data-panel]")) { panel = g.dataset.panel; edycja = -1; return rysujPanel(); }
   if (g = c("[data-sek]")) return skocz(Number(g.dataset.sek));
@@ -817,6 +840,7 @@ function trasa() {
   if (m) return film(m[1], m[2] ? Number(m[2]) : undefined);
   if (k) return stronaKanalu(k[1]);
   if (h === "kanaly") return listaKanalow();
+  if (h === "projekty") { pokazane = NARAZ; return projekty(); }
   if (h === "notatki") return zeszyt();
   if (h === "trwa") return prostaLista("W trakcie", wszystkie().filter(trwa), "Zaczęte filmy zapamiętają tu miejsce, w którym skończysz.");
   if (h === "moje") return prostaLista("Dodane przeze mnie", wszystkie().filter(f => f.moj), "Kliknij „Dodaj film” i wklej link z YouTube.");
