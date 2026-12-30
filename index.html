@@ -75,51 +75,46 @@ main{padding:0 var(--brzeg) 72px}
 .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;position:relative;color:#fff;font-weight:600}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* Tematy */
-.tytul{margin:18px 0 16px;font-size:clamp(56px,6.6vw,84px);line-height:.95;font-weight:800;font-stretch:75%;letter-spacing:-.024em}
-.tematy{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:24px}
-.tematy button{flex:none;min-height:44px;padding:0;font-weight:500;color:var(--soft);text-underline-offset:7px;text-decoration-thickness:3px}
-.tematy button:hover{color:var(--ink)}
-.tematy button[aria-pressed=true]{color:var(--akcent);font-weight:700;text-decoration-line:underline}
+/* Wybór czasu */
+.tytul{margin:18px 0 20px;font-size:clamp(48px,5.4vw,72px);line-height:.95;font-weight:800;font-stretch:75%;letter-spacing:-.024em}
+.czas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.czas button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:84px;padding:12px 18px;border-radius:3px;background:var(--chip);text-align:left;font-size:26px;line-height:28px;font-weight:700;font-stretch:80%}
+.czas button:hover{background:var(--chip2)}
+.czas button:disabled{opacity:.45;cursor:default;background:var(--chip)}
+.czas button small{font-size:15px;line-height:20px;font-weight:500;font-stretch:100%;color:var(--soft)}
+.czas button[aria-pressed=true],.czas button[aria-pressed=true] small{background:var(--blok);color:#fff}
+.temat{display:flex;align-items:center;gap:8px;margin:14px 0 4px;color:var(--soft)}
+.temat select{min-height:44px;padding:0 8px;border:0;border-radius:3px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 
-/* Filmy według czasu */
-.czasy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px 28px;align-items:start}
-.czasy h2,.wieczor h2{font-size:26px;line-height:30px;font-weight:700;font-stretch:85%}
-.czasy h2{margin-bottom:12px}
-.lista-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:0 28px;margin-top:16px}
-.film{display:block;padding:12px 0 18px;border-top:1px solid var(--line)}
+/* Filmy */
+.lista-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px 24px;margin-top:16px}
+.lista-f.trzy{grid-template-columns:repeat(3,minmax(0,1fr))}
+.film>a{display:block}
+.foto{position:relative;display:block;aspect-ratio:16/9;background:var(--chip);overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto .postep{position:absolute;left:0;right:0;bottom:0;margin:0;height:6px}
+.film .ile{margin-top:12px}
+.film .ile b{font-size:38px}
 .ile{display:flex;align-items:baseline;gap:6px;color:var(--akcent);font-size:17px;line-height:1;font-weight:600}
 .ile b{font-size:54px;line-height:.95;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
-.film h3{margin-top:6px;font-size:18px;line-height:22px;font-weight:600;overflow-wrap:anywhere}
-.film:hover h3{text-decoration:underline;text-underline-offset:3px}
+.film h3{margin-top:6px;font-size:21px;line-height:25px;font-weight:700;overflow-wrap:anywhere}
+.film>a:hover h3{text-decoration:underline;text-underline-offset:3px}
 .film p{margin-top:4px;font-size:15px;line-height:21px;color:var(--soft)}
-.film .o{margin-top:8px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.film .zrodlo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .film .stan{color:var(--ink);font-weight:600}
-.postep{display:block;height:4px;margin:8px 0 10px;background:var(--chip2)}
+.film summary{display:inline-flex;align-items:center;min-height:44px;color:var(--akcent);font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.film summary::-webkit-details-marker{display:none}
+.film summary::after{content:"+";margin-left:6px;font-size:20px}
+.film details[open] summary::after{content:"−"}
+.film details p{margin:0 0 8px;color:var(--ink)}
+.postep{display:block;height:4px;background:var(--chip2)}
 .postep i{display:block;height:100%;background:var(--akcent)}
 .film.gotowy .ile{color:var(--soft)}
-.wieczor{margin:32px calc(-1*var(--brzeg)) -72px;padding:28px var(--brzeg) 32px;background:var(--blok);color:#fff}
-.wieczor :focus-visible,.wieczor:focus-visible{outline-color:#fff}
-.wieczor .film{border-color:#fff8;padding-bottom:16px}
-.wieczor .film *{color:#fff}
-.wieczor .film:first-of-type{border:0}
-.wieczor .film:first-of-type .ile{flex-direction:column;gap:12px;font-size:22px}
-.wieczor .film:first-of-type b{font-size:120px;line-height:.8;font-weight:800;letter-spacing:-.04em}
-.wieczor .film:first-of-type h3{margin-top:20px;font-size:32px;line-height:35px;font-weight:700;font-stretch:85%}
-.wieczor .postep{background:#fff5}.wieczor .postep i{background:#fff}
-@media (min-width:1201px){
-  .dzis.z-wieczorem{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:32px;min-height:calc(100vh - 64px)}
-  .dzis.z-wieczorem .wieczor{display:flex;flex-direction:column;margin:-64px calc(-1*var(--brzeg)) -72px 0;padding:36px 32px}
-  .wieczor .film:first-of-type{margin-top:auto}
-  .wieczor .film:first-of-type b{font-size:158px}
-  body:has(.wieczor) header{margin-right:330px;padding-right:32px;gap:16px}
-  body:has(.wieczor) #menu{gap:16px}
-}
+.film.gotowy .foto img{opacity:.5}
+.wiecej{margin-top:20px}
 .naglowek{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 8px}
 .naglowek h1{font-size:52px;line-height:54px;font-weight:800;font-stretch:75%;letter-spacing:-.02em}
 .naglowek h2{font-size:26px;line-height:30px;font-weight:700;font-stretch:85%}
-.dzis .naglowek{margin-bottom:16px}
-.dzis .naglowek h2{font-size:38px;line-height:40px;font-weight:800;font-stretch:75%}
 .koniec{margin-top:36px;color:var(--soft)}
 .pusto{max-width:560px;margin:32px 0}
 .pusto h2{font-size:26px;line-height:30px;margin-bottom:8px;font-stretch:85%}
@@ -211,16 +206,18 @@ dialog .blad{min-height:20px;margin-top:10px}
   header{height:56px;gap:8px}
   .logo{font-size:20px}
   header.szuka .logo,#menu,#dodaj{display:none}
-  .tytul{margin:8px 0 10px;font-size:58px}
-  .tematy{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--brzeg)) 16px;padding:0 var(--brzeg)}
-  .czasy h2,.wieczor h2{font-size:22px;line-height:26px}
-  .czasy{gap:20px}
-  .czasy .film,.lista-f .film,.wieczor .film:not(:first-of-type){display:grid;grid-template-columns:82px minmax(0,1fr);gap:0 12px;padding:11px 0 14px}
-  .czasy .film .ile,.lista-f .film .ile,.wieczor .film:not(:first-of-type) .ile{flex-direction:column;gap:2px;font-size:14px}
-  .film b{font-size:44px}
-  .film h3{margin-top:0;font-size:17px}
-  .wieczor .film:first-of-type h3{font-size:28px;line-height:31px}
-  .lista-f{gap:0}
+  .tytul{margin:6px 0 14px;font-size:44px}
+  .czas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .czas button{min-height:62px;padding:8px 14px;font-size:21px;line-height:23px}
+  .czas button small{font-size:14px;line-height:18px}
+  .temat{margin:6px 0 0}
+  .lista-f,.lista-f.trzy{grid-template-columns:minmax(0,1fr);gap:0;margin-top:8px}
+  .film{padding:12px 0 2px;border-top:1px solid var(--line)}
+  .film>a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 14px;align-items:start}
+  .film .ile{margin-top:0;font-size:15px}
+  .film .ile b{font-size:30px}
+  .film h3{margin-top:4px;font-size:18px;line-height:21px}
+  .film p{font-size:14px;line-height:19px}
   .ogladam{padding-top:0;gap:24px}
   .ekran{margin:0 calc(-1*var(--brzeg))}
   .ogladam h1{font-size:28px;line-height:31px}
@@ -346,20 +343,15 @@ const ile = f => { if (!f.sek) return `<span class="ile">Film</span>`; const m =
 /* O czym jest film: z filmy.js albo z gotowego podsumowania */
 const opis = f => f.o || (stan.podsum[f.id] || {}).skrot || "";
 const dlugo = s => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m/60)} godz.${m%60 ? ` ${m%60} min` : ""}`; };
+const foto = f => `<span class="foto"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${trwa(f) && f.sek ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}</span>`;
+/* Kafelek do szybkiego wyboru: obraz, czas, o czym to w kilku słowach. Pełny opis dopiero po kliknięciu. */
 const kafelek = f => {
-  const info = [f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d)].filter(Boolean).join(", "), t = trwa(f) && f.sek, zostalo = t && Math.max(1, Math.round((f.sek - stan.czas[f.id]) / 60));
-  const o = opis(f);
-  return `<a class="film${stan.gotowe[f.id] ? " gotowy" : ""}" href="#film-${f.id}">${ile(f)}<div>${t ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}<h3>${esc(f.tytul)}</h3><p>${esc(f.a)}</p>${stan.gotowe[f.id] ? `<p class="stan">Obejrzane</p>` : t ? `<p class="stan">Zostało ${dlugo(zostalo * 60)}</p>` : ""}${o ? `<p class="o">${esc(o)}</p>` : info ? `<p>${info}</p>` : ""}</div></a>`;
+  const o = opis(f), s = stan.gotowe[f.id] ? "Obejrzane" : trwa(f) && f.sek ? `Zostało ${dlugo(Math.max(60, f.sek - stan.czas[f.id]))}` : "";
+  return `<article class="film${stan.gotowe[f.id] ? " gotowy" : ""}"><a href="#film-${f.id}">${foto(f)}<div>${ile(f)}<h3>${esc(f.z || f.tytul)}</h3><p class="zrodlo">${esc(f.a)}</p>${s ? `<p class="stan">${s}</p>` : ""}</div></a>${o || f.z ? `<details><summary>O czym to jest</summary>${f.z ? `<p><b>${esc(f.tytul)}</b></p>` : ""}${o ? `<p>${esc(o)}</p>` : ""}</details>` : ""}</article>`;
 };
-const lista = w => `<div class="lista-f">${w.map(kafelek).join("")}</div>`;
-/* Filmy podzielone według tego, ile masz czasu. Najdłuższe idą do niebieskiego bloku. */
-const GRUPY = [["Kwadrans", 20], ["Do godziny", 60], ["Do dwóch godzin", 120], ["Cały wieczór", Infinity]];
-const wedlugCzasu = (w, gora, dol) => {
-  const g = GRUPY.map(([n, max], i) => [n, w.filter(f => f.sek && minuty(f) <= max && (!i || minuty(f) > GRUPY[i-1][1])).sort((a, b) => a.sek - b.sek)]);
-  g.splice(3, 0, ["Bez podanej długości", w.filter(f => !f.sek)]);
-  const wieczor = g.pop()[1];
-  return `<div class="dzis${wieczor.length ? " z-wieczorem" : ""}"><div>${gora}<div class="czasy">${g.filter(x => x[1].length).map(([n, l]) => `<section><h2>${n}</h2>${l.map(kafelek).join("")}</section>`).join("")}</div>${dol}</div>${wieczor.length ? `<section class="wieczor"><h2>Cały wieczór</h2>${wieczor.map(kafelek).join("")}</section>` : ""}</div>`;
-};
+const lista = (w, trzy) => `<div class="lista-f${trzy ? " trzy" : ""}">${w.map(kafelek).join("")}</div>`;
+const GRUPY = [["Kwadrans", "do 20 min", 20], ["Do godziny", "21–60 min", 60], ["Do dwóch godzin", "1–2 godz.", 120], ["Cały wieczór", "ponad 2 godz.", Infinity]];
+const wGrupie = (w, i) => i === 4 ? w.filter(f => !f.sek) : w.filter(f => f.sek && minuty(f) <= GRUPY[i][2] && (!i || minuty(f) > GRUPY[i-1][2]));
 const pusto = (h, p, g = "") => `<div class="pusto"><h2>${h}</h2><p class="szary">${p}</p>${g}</div>`;
 
 /* Zestaw na dziś: te same 12 filmów przez cały dzień, po trochu z każdego tematu */
@@ -385,18 +377,25 @@ function menu(gdzie) {
 let temat = "Wszystko", fraza = "";
 const FILTRY = () => ["Wszystko", ...TEMATY, "Po polsku"];
 const pasuje = f => temat === "Wszystko" || (temat === "Po polsku" ? f.j === "pl" : f.t === temat);
-const chipy = () => `<div class="tematy" role="group" aria-label="Tematy">${FILTRY().map(t => `<button type="button" data-temat="${esc(t)}" aria-pressed="${t === temat}">${esc(t)}</button>`).join("")}</div>`;
+const NARAZ = 3;
+let ileCzasu = czytaj("mytube-czas"), pokazane = NARAZ;
 
+/* Najpierw czas, potem najwyżej 3 filmy naraz */
 function glowna() {
-  const dzis = temat === "Wszystko", w = dzis ? zestaw() : naPolce().filter(pasuje), zaczete = dzis ? wszystkie().filter(trwa).slice(0, 4) : [];
-  const gora = `<h1 class="tytul">Ile masz dziś czasu?</h1>${chipy()}${zaczete.length ? `<div class="naglowek"><h2>Oglądaj dalej</h2></div>${lista(zaczete)}<div class="naglowek"><h2>Na dziś</h2></div>` : ""}`;
-  const n = `${w.length} ${odm(w.length,"film","filmy","filmów")}`;
-  $("tresc").innerHTML = w.length ? wedlugCzasu(w, gora, `<p class="koniec">${dzis ? `To wszystko na dziś: ${n}. Jutro będzie inny zestaw.` : `Koniec listy: ${n}.`}</p>`) : gora + pusto("Pusto", "Nie ma tu teraz filmów.");
-  document.querySelector(".tematy [aria-pressed=true]")?.scrollIntoView({block:"nearest", inline:"center"});
+  const dzis = temat === "Wszystko", w = dzis ? zestaw() : naPolce().filter(pasuje), grupy = [0, 1, 2, 3, 4].map(i => wGrupie(w, i));
+  const g = grupy[ileCzasu]?.length ? ileCzasu : [1, 0, 2, 3, 4].find(i => grupy[i].length) ?? 1, l = grupy[g], zostalo = l.length - pokazane;
+  const zaczete = dzis ? wszystkie().filter(trwa).slice(0, NARAZ) : [], n = x => `${x} ${odm(x,"film","filmy","filmów")}`;
+  $("tresc").innerHTML = `<h1 class="tytul">Ile masz czasu?</h1>
+  <div class="czas" role="group" aria-label="Czas">${[...GRUPY, ["Bez czasu", "nieznana długość"]].map(([t, z], i) => grupy[i].length || (i < 4 && dzis) ? `<button type="button" data-czas="${i}" aria-pressed="${i === g}"${grupy[i].length ? "" : " disabled"}>${t}<small>${z}</small></button>` : "").join("")}</div>
+  <label class="temat">Temat <select id="temat">${FILTRY().map(t => `<option${t === temat ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+  ${l.length ? lista(l.slice(0, pokazane), true) : pusto("Pusto", "Nie ma tu teraz filmów.")}
+  ${zostalo > 0 ? `<button class="p wiecej" type="button" id="wiecejFilmow">Pokaż jeszcze ${Math.min(NARAZ, zostalo)}</button>` : ""}
+  ${zaczete.length ? `<div class="naglowek" style="margin-top:44px"><h2>Dokończ</h2></div>${lista(zaczete, true)}` : ""}
+  ${dzis ? `<p class="koniec">Na dziś jest ${n(w.length)}. Jutro będą inne.</p>` : ""}`;
 }
 function wyniki() {
   const s = prosto(fraza).split(/\s+/).filter(Boolean);
-  const w = naPolce().filter(f => { const t = prosto([f.tytul, f.a, f.o, f.t].join(" ")); return s.every(x => t.includes(x)); });
+  const w = naPolce().filter(f => { const t = prosto([f.tytul, f.z, f.a, f.o, f.t].join(" ")); return s.every(x => t.includes(x)); });
   const k = kanaly().filter(x => { const t = prosto(x.n + " " + (x.o || "")); return s.every(y => t.includes(y)); });
   $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
 }
@@ -664,7 +663,8 @@ document.addEventListener("click", e => {
   if (c("[data-zamknij]")) return c("dialog").close();
   if (c("[data-dodaj]") || c("#dodaj")) return otworzDodaj();
   if (c("[data-ustaw]") || c("#ustaw")) return otworzUstaw();
-  if (g = c("[data-temat]")) { temat = g.dataset.temat; glowna(); scrollTo(0, 0); return; }
+  if (g = c("[data-czas]")) { ileCzasu = Number(g.dataset.czas); pisz("mytube-czas", ileCzasu); pokazane = NARAZ; glowna(); document.querySelector(`[data-czas="${ileCzasu}"]`)?.focus({preventScroll:true}); return; }
+  if (c("#wiecejFilmow")) { const od = pokazane; pokazane += NARAZ; glowna(); document.querySelectorAll(".trzy .film>a")[od]?.focus({preventScroll:true}); return; }
   if (g = c("[data-zakladka]")) { zakladkaKanalu = g.dataset.zakladka; return trasa(); }
   if (g = c("[data-panel]")) { panel = g.dataset.panel; edycja = -1; return rysujPanel(); }
   if (g = c("[data-sek]")) return skocz(Number(g.dataset.sek));
@@ -684,6 +684,7 @@ document.addEventListener("click", e => {
   if (c("#lupa")) { $("gora").classList.add("szuka"); return $("szukaj").focus(); }
   if (c(".logo")) { temat = "Wszystko"; fraza = ""; $("szukaj").value = ""; if (!location.hash) { trasa(); scrollTo(0, 0); } }
 });
+document.addEventListener("change", e => { if (e.target.id === "temat") { temat = e.target.value; pokazane = NARAZ; glowna(); $("temat").focus({preventScroll:true}); } });
 document.addEventListener("submit", e => {
   if (e.target.id !== "formNotatka") return;
   e.preventDefault(); const tekst = $("notatka").value.trim(); if (!tekst || !teraz) return;
