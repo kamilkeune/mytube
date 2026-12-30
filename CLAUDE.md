@@ -13,6 +13,7 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 ## Pliki
 - `index.html`: cała strona (wygląd i działanie), bez bibliotek i budowania.
 - `filmy.js`: kanały i filmy. Nowe rzeczy dodaje się tylko tutaj.
+- `manifest.webmanifest` i `ikona-*.png`: nazwa i ikona po dodaniu strony do ekranu głównego telefonu.
 - `CLAUDE.md`: ten opis.
 
 ## Jak dodać film
