@@ -283,6 +283,7 @@ dialog .blad{min-height:20px;margin-top:10px}
   <div class="guziki"><button class="p mocny" type="submit">Zapisz klucz</button><button class="p" type="button" id="usunKlucz">Usuń klucz</button></div></form>
   <h3>Kopia notatek i podsumowań</h3>
   <div class="guziki"><button class="p" id="kopia" type="button">Pobierz kopię</button><button class="p" id="wczytaj" type="button">Wczytaj kopię</button><input id="plik" type="file" accept=".json,application/json" hidden></div>
+  <p class="szary" style="margin-top:8px" data-chmura>Sprawdzam kopię notatek.</p>
   <div class="guziki"><button class="p" type="button" data-zamknij>Zamknij</button></div>
 </dialog>
 
@@ -301,18 +302,79 @@ const pisz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const obiekt = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 const popraw = d => {
   d = obiekt(d);
-  const s = {moje:[], kanaly:[], czas:obiekt(d.czas), gotowe:obiekt(d.gotowe), notatki:{}, podsum:obiekt(d.podsum), meta:obiekt(d.meta), tempo:Number(d.tempo) || 1};
+  const s = {moje:[], kanaly:[], czas:obiekt(d.czas), gotowe:obiekt(d.gotowe), notatki:{}, podsum:obiekt(d.podsum), meta:obiekt(d.meta), tempo:Number(d.tempo) || 1, zm:{}};
+  for (const [k, t] of Object.entries(obiekt(d.zm))) if (Number.isFinite(t)) s.zm[k] = t;
   if (Array.isArray(d.moje)) s.moje = d.moje.filter(f => f && /^[\w-]{11}$/.test(f.id)).map(f => ({id:f.id, tytul:String(f.tytul || ""), a:String(f.a || f.autor || ""), sek:Number(f.sek) || 0}));
   if (Array.isArray(d.kanaly)) s.kanaly = d.kanaly.filter(k => k && /^UC[\w-]{22}$/.test(k.id)).map(k => ({id:k.id, u:k.id, n:String(k.n || "Kanał"), t:"", o:""}));
   for (const [id, n] of Object.entries(obiekt(d.notatki))) {
     if (typeof n === "string" && n.trim()) s.notatki[id] = [{t:null, tekst:n}];            // stary format
-    else if (Array.isArray(n)) { const w = n.filter(x => x && typeof x.tekst === "string").map(x => ({t:Number.isFinite(x.t) ? x.t : null, tekst:x.tekst})); if (w.length) s.notatki[id] = w; }
+    else if (Array.isArray(n)) { const w = n.filter(x => x && typeof x.tekst === "string").map(x => ({t:Number.isFinite(x.t) ? x.t : null, tekst:x.tekst, ...(typeof x.i === "string" && x.i ? {i:x.i} : {})})); if (w.length) s.notatki[id] = w; }
+  }
+  return ponumeruj(s);
+};
+/* Stały numer notatki, liczony z treści: ta sama stara notatka z kopii i z telefonu nie zdubluje się */
+const ponumeruj = s => {
+  for (const [id, n] of Object.entries(s.notatki)) {
+    const sa = new Set(n.map(x => x.i).filter(Boolean));
+    for (const x of n) if (!x.i) { const b = [...`${id}|${x.t}|${x.tekst}`].reduce((a, z) => (Math.imul(a, 31) + z.codePointAt(0)) | 0, 7) >>> 0; let i = b.toString(36), nr = 1; while (sa.has(i)) i = b.toString(36) + "-" + ++nr; sa.add(x.i = i); }
   }
   return s;
 };
+
+/* ================= łączenie danych z kilku miejsc =================
+   Każda rzecz ma własną datę zmiany (stan.zm). Przy łączeniu wygrywa nowsza, a usunięcie to data bez wartości. */
+const MAPY = ["czas", "gotowe", "podsum", "meta"];
+const plask = s => {
+  const m = {};
+  for (const f of s.moje) m["moje/" + f.id] = f;
+  for (const k of s.kanaly) m["kanaly/" + k.id] = k;
+  for (const n of MAPY) for (const [id, v] of Object.entries(s[n])) m[n + "/" + id] = v;
+  for (const [id, n] of Object.entries(s.notatki)) for (const x of n) m[`notatki/${id}/${x.i}`] = {t:x.t, tekst:x.tekst};
+  if (s.tempo !== 1 || s.zm.tempo) m.tempo = s.tempo;
+  for (const k in m) m[k] = JSON.stringify(m[k]);
+  return m;
+};
+const zlozPlaskie = (m, zm) => {
+  const s = {moje:[], kanaly:[], notatki:{}, zm};
+  for (const n of MAPY) s[n] = {};
+  for (const [k, v] of Object.entries(m)) {
+    const [n, id, i] = k.split("/"), w = JSON.parse(v);
+    if (n === "tempo") s.tempo = w; else if (n === "notatki") (s.notatki[id] = s.notatki[id] || []).push({...w, i}); else if (Array.isArray(s[n])) s[n].push(w); else s[n][id] = w;
+  }
+  for (const n of Object.values(s.notatki)) n.sort((a, b) => (a.t ?? -1) - (b.t ?? -1));
+  return popraw(s);
+};
+const polacz = (a, b) => {
+  const A = plask(a), B = plask(b), m = {}, zm = {};
+  for (const k of new Set([...Object.keys(A), ...Object.keys(B), ...Object.keys(a.zm), ...Object.keys(b.zm)])) {
+    const ta = a.zm[k] || 0, tb = b.zm[k] || 0, v = ta > tb ? A[k] : tb > ta ? B[k] : A[k] === undefined || B[k] > A[k] ? B[k] : A[k];
+    if (v !== undefined) m[k] = v;
+    if (ta || tb) zm[k] = Math.max(ta, tb);
+  }
+  return zlozPlaskie(m, zm);
+};
+const rozne = (a, b) => { const A = plask(a), B = plask(b); return [...new Set([...Object.keys(A), ...Object.keys(B), ...Object.keys(a.zm), ...Object.keys(b.zm)])].some(k => A[k] !== B[k] || (a.zm[k] || 0) !== (b.zm[k] || 0)); };
+
 let stan = popraw(czytaj("mytube") || czytaj("dlugi-metraz-v1"));
 let schowek = obiekt(czytaj("mytube-kanaly"));      // pobrane listy odcinków
-const zapisz = () => pisz("mytube", stan);
+let migawka = plask(stan), naDysku = null;
+const dysk = () => { try { return localStorage.getItem("mytube"); } catch { return null; } };
+const utrwal = () => { pisz("mytube", stan); naDysku = dysk(); migawka = plask(stan); };
+/* Podmienia dane na połączone i pilnuje, żeby edycja dalej dotyczyła tej samej notatki */
+const przyjmij = s => {
+  const e = teraz && (stan.notatki[teraz] || [])[edycja];
+  stan = s; if (e) edycja = (stan.notatki[teraz] || []).findIndex(x => x.i === e.i);
+  utrwal();
+};
+const zapisz = () => {
+  ponumeruj(stan);
+  const m = plask(stan), zmiany = [...new Set([...Object.keys(m), ...Object.keys(migawka)])].filter(k => m[k] !== migawka[k]);
+  for (const k of zmiany) stan.zm[k] = Math.max(Date.now(), (stan.zm[k] || 0) + 1);
+  /* Druga otwarta karta mogła coś dopisać: dołącz to zamiast nadpisać */
+  const d = dysk();
+  if (d && d !== naDysku) przyjmij(polacz(stan, popraw(czytaj("mytube")))); else utrwal();
+  if (zmiany.length) zaplanuj(zmiany.every(k => /^(czas|meta)\//.test(k)) ? 300e3 : 1500);
+};
 const klucz = () => { try { return localStorage.getItem("mytube-klucz") || ""; } catch { return ""; } };
 
 /* ================= drobne funkcje ================= */
@@ -376,6 +438,54 @@ const zestaw = () => {
   while (wynik.length < NA_DZIS && grupy.some(g => g.length)) for (const g of grupy) if (g.length && wynik.length < NA_DZIS) wynik.push(g.shift());
   return wynik;
 };
+
+/* ================= kopia poza przeglądarką =================
+   netlify/functions/notatki.mjs. Zawsze: pobierz, połącz, dopiero potem wyślij. */
+let chmura = "", wersja = null, wTrakcie = false, jeszczeRaz = false, budzik = 0, budzikNa = Infinity;
+const zaplanuj = ms => { const na = Date.now() + ms; if (na >= budzikNa) return; clearTimeout(budzik); budzikNa = na; budzik = setTimeout(synchronizuj, ms); };
+const OPIS_CHMURY = {
+  "":"Sprawdzam kopię notatek.",
+  ok:"Notatki zapisują się na Twoim koncie Netlify. Masz te same na telefonie i komputerze.",
+  logowanie:"Nowe notatki są na razie tylko na tym urządzeniu. Odśwież stronę i zaloguj się, żeby zapisać je też na koncie.",
+  blad:"Nie mogę teraz zapisać kopii. Nowe notatki są na razie tylko na tym urządzeniu, spróbuję znowu sam."
+};
+const pokazChmure = s => { chmura = s; document.querySelectorAll("[data-chmura]").forEach(e => { e.textContent = OPIS_CHMURY[s]; e.hidden = e.dataset.chmura === "problem" && (s === "ok" || !s); }); };
+async function zChmura(adres, d) {
+  const o = await fetch("/api/notatki" + adres, {cache:"no-store", redirect:"manual", signal:AbortSignal.timeout(20e3), ...d});
+  if (o.type === "opaqueredirect" || o.status === 401 || o.status === 403) throw new Error("logowanie");
+  if (o.status === 409) return null;
+  if (!o.ok) throw new Error("blad");
+  return o.json();
+}
+async function synchronizuj() {
+  clearTimeout(budzik); budzikNa = Infinity;
+  if (location.protocol === "file:") return pokazChmure("blad");
+  if (wTrakcie) { jeszczeRaz = true; return; }
+  wTrakcie = true;
+  try {
+    for (let proba = 0; ; proba++) {
+      const o = await zChmura(wersja ? "?mam=" + encodeURIComponent(wersja.etag) : "");
+      if (!o.bezZmian) wersja = {etag:o.etag, dane:popraw(o.dane)};
+      const razem = polacz(stan, wersja.dane);
+      if (rozne(razem, stan)) { przyjmij(razem); poZmianie(); }
+      if (!rozne(stan, wersja.dane)) break;
+      const dane = JSON.parse(JSON.stringify(stan)), w = await zChmura("", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({etag:wersja.etag, dane})});
+      if (w) { wersja = {etag:w.etag, dane:popraw(dane)}; break; }
+      if (proba === 3) throw new Error("blad");      // ktoś ciągle zapisuje w tym samym czasie
+    }
+    pokazChmure("ok");
+  } catch (x) { pokazChmure(x.message === "logowanie" ? "logowanie" : "blad"); if (!document.hidden) zaplanuj(60e3); }
+  wTrakcie = false;
+  if (jeszczeRaz) { jeszczeRaz = false; synchronizuj(); }
+}
+/* Pokazuje to, co przyszło z innego urządzenia, bez przerywania filmu i pisania */
+function poZmianie() {
+  if (teraz) return odswiezPanel();
+  if (/^#kanal-/.test(location.hash)) return;
+  const y = scrollY; trasa(); scrollTo(0, y);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden || budzikNa < Infinity) synchronizuj(); });
+addEventListener("online", () => synchronizuj());
 
 /* ================= menu ================= */
 function menu(gdzie) {
@@ -555,7 +665,7 @@ function rysujPanel() {
     const n = stan.notatki[teraz] || [];
     e.innerHTML = `<form id="formNotatka"><textarea id="notatka" aria-label="Treść notatki" placeholder="Zapisz myśl. Minuta filmu dopisze się sama.">${edycja >= 0 && n[edycja] ? esc(n[edycja].tekst) : ""}</textarea><button class="p mocny" type="submit">${edycja >= 0 ? "Zapisz zmiany" : "Dodaj notatkę"}</button>${edycja >= 0 ? `<button class="p" type="button" id="anulujEdycje">Anuluj</button>` : ""}</form>
     <div style="margin-top:12px">${n.map((x, i) => `<div class="wpis">${x.t === null ? "" : minuta(x.t)}<p>${esc(x.tekst)}</p><div class="min szary"><button type="button" data-edytuj="${i}">Edytuj</button><button type="button" data-usunnotke="${i}">Usuń</button></div></div>`).join("")}</div>
-    ${n.length ? `<button class="p" type="button" id="kopiujNotatki">Kopiuj do Obsidiana</button>` : ""}`;
+    ${n.length ? `<button class="p" type="button" id="kopiujNotatki">Kopiuj do Obsidiana</button>` : ""}<p class="szary" style="margin-top:12px" data-chmura="problem"${chmura === "ok" || !chmura ? " hidden" : ""}>${OPIS_CHMURY[chmura]}</p>`;
   } else rysujPodsum(e);
 }
 const mdFilmu = id => {
@@ -565,7 +675,7 @@ const mdFilmu = id => {
 };
 function zeszyt() {
   const ids = [...new Set([...Object.keys(stan.notatki), ...Object.keys(stan.podsum)])];
-  $("tresc").innerHTML = `<div class="zeszyt"><div class="naglowek"><h1>Notatki</h1>${ids.length ? `<button class="p" type="button" id="kopiujWszystko">Kopiuj wszystko</button>` : ""}</div>${ids.length ? ids.map(id => { const f = znajdz(id) || {id, tytul:"Film", a:""}, n = stan.notatki[id] || []; return `<article><a href="#film-${id}">${ile(f)}</a><div><h3><a href="#film-${id}">${esc(f.tytul)}</a></h3><p class="szary">${esc(f.a)}</p>${n.map(x => `<div class="wpis">${x.t === null ? "" : `<a class="minuta" href="#film-${id}@${Math.floor(x.t)}">${zegar(x.t)}</a>`}<p>${esc(x.tekst)}</p></div>`).join("")}${stan.podsum[id] ? `<div class="wpis"><p>${esc(stan.podsum[id].skrot)}</p></div>` : ""}</div></article>`; }).join("") : pusto("Jeszcze nic", "Otwórz film i zapisz pierwszą notatkę. Tu zbiorą się wszystkie, razem z podsumowaniami.")}</div>`;
+  $("tresc").innerHTML = `<div class="zeszyt"><div class="naglowek"><h1>Notatki</h1>${ids.length ? `<button class="p" type="button" id="kopiujWszystko">Kopiuj wszystko</button>` : ""}</div><p class="szary" data-chmura>${OPIS_CHMURY[chmura]}</p>${ids.length ? ids.map(id => { const f = znajdz(id) || {id, tytul:"Film", a:""}, n = stan.notatki[id] || []; return `<article><a href="#film-${id}">${ile(f)}</a><div><h3><a href="#film-${id}">${esc(f.tytul)}</a></h3><p class="szary">${esc(f.a)}</p>${n.map(x => `<div class="wpis">${x.t === null ? "" : `<a class="minuta" href="#film-${id}@${Math.floor(x.t)}">${zegar(x.t)}</a>`}<p>${esc(x.tekst)}</p></div>`).join("")}${stan.podsum[id] ? `<div class="wpis"><p>${esc(stan.podsum[id].skrot)}</p></div>` : ""}</div></article>`; }).join("") : pusto("Jeszcze nic", "Otwórz film i zapisz pierwszą notatkę. Tu zbiorą się wszystkie, razem z podsumowaniami.")}</div>`;
 }
 
 /* ================= panel: podsumowanie ================= */
@@ -752,6 +862,13 @@ async function naWav(blob) {
   return {base64, sek:a.duration, krotkie:a.duration < 0.5, cisza:szczyt < 0.0005};
 }
 
+/* Rysuje panel od nowa i nie gubi tego, co w tym czasie wpisujesz ręcznie */
+function odswiezPanel() {
+  const p = $("notatka"); if (!p) return rysujPanel();
+  const szkic = p.value, pisze = document.activeElement === p, [a, b] = [p.selectionStart, p.selectionEnd];
+  rysujPanel(); $("notatka").value = szkic; if (pisze) { $("notatka").focus(); $("notatka").setSelectionRange(a, b); }
+}
+
 async function skroc(id) {
   const stara = dyktanda[id], stop = new AbortController(), d = dyktanda[id] = {stan:"skraca", t:stara.t, audio:stara.audio, mikrofony:stara.mikrofony, stop}, f = znajdz(id) || {tytul:"Film", a:""};
   const odrzuc = tekst => { d.audio = null; throw new Error(tekst); };
@@ -771,9 +888,7 @@ async function skroc(id) {
     stan.meta[id] = stan.meta[id] || {tytul:f.tytul, a:f.a, k:f.k, sek:f.sek};
     zapisz(); delete dyktanda[id]; toast(teraz === id ? "Notatka zapisana." : `Notatka zapisana: ${f.tytul}`);
     if (teraz === id && panel === "notatki") {
-      /* Nie gubi tego, co w tym czasie wpisujesz ręcznie */
-      const p = $("notatka"), szkic = p.value, pisze = document.activeElement === p, [a, b] = [p.selectionStart, p.selectionEnd];
-      rysujPanel(); $("notatka").value = szkic; if (pisze) { $("notatka").focus(); $("notatka").setSelectionRange(a, b); }
+      odswiezPanel();
     } else if (location.hash === "#notatki") zeszyt();
   } catch (x) {
     dyktanda[id] = {stan:"blad", t:d.t, audio:d.audio, mikrofony:d.audio ? null : d.mikrofony, blad:x.name === "AbortError" ? "Przerwane. Nagranie jeszcze tu jest." : x.message || "Coś poszło nie tak. Spróbuj jeszcze raz."};
@@ -807,7 +922,14 @@ $("formKlucz").onsubmit = e => { e.preventDefault(); const k = $("klucz").value.
 $("usunKlucz").onclick = () => { try { localStorage.removeItem("mytube-klucz"); } catch {} $("klucz").value = ""; toast("Klucz usunięty."); rysujPanel(); };
 $("kopia").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(stan, null, 1)], {type:"application/json"})); a.download = "mytube-kopia.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 $("wczytaj").onclick = () => $("plik").click();
-$("plik").onchange = async e => { const p = e.target.files[0]; e.target.value = ""; if (!p) return; try { const d = JSON.parse(await p.text()); if (!d || !Array.isArray(d.moje)) throw 0; stan = popraw(d); zapisz(); $("oknoUstaw").close(); trasa(); toast("Kopia wczytana."); } catch { toast("To nie jest kopia z MyTube."); } };
+/* Kopia tylko dokłada: niczego nie usuwa i nie cofa nowszych zmian. Czego tu nie ma, wraca, także po usunięciu. */
+const dolaczKopie = d => {
+  const k = popraw(d), jej = plask(k), moje = plask(stan);
+  for (const x of Object.keys(k.zm)) if (!(x in jej)) delete k.zm[x];
+  for (const x of Object.keys(jej)) if (!(x in moje)) k.zm[x] = Math.max(Date.now(), (stan.zm[x] || 0) + 1);
+  przyjmij(polacz(stan, k)); zaplanuj(1500);
+};
+$("plik").onchange = async e => { const p = e.target.files[0]; e.target.value = ""; if (!p) return; try { const d = JSON.parse(await p.text()); if (!d || !Array.isArray(d.moje)) throw 0; dolaczKopie(d); $("oknoUstaw").close(); trasa(); toast("Kopia dołączona do tego, co już masz."); } catch { toast("To nie jest kopia z MyTube."); } };
 
 /* ================= kliknięcia ================= */
 document.addEventListener("click", e => {
@@ -889,6 +1011,7 @@ addEventListener("hashchange", () => { if (!/^#kanal-/.test(location.hash)) zakl
 addEventListener("pagehide", () => { try { zapamietaj(); } catch {} });
 $("zPliku").hidden = location.protocol !== "file:";
 trasa();
+synchronizuj();
 }
 </script>
 </body>
