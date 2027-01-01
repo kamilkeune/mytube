@@ -3,7 +3,7 @@
 Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do oglądania dłuższych filmów i słuchania podcastów. To mały projekt poboczny: zmiany mają być szybkie i proste.
 
 ## Zasady, których się trzymamy
-- Zero Shortsów: link do Shorta nie przechodzi, a film do 3 minut odpada po uruchomieniu.
+- Zero Shortsów: film do 3 minut odpada po uruchomieniu.
 - Zero autoodtwarzania, nieskończonego przewijania i rekomendacji. Po filmie nic nie włącza się samo.
 - Strona główna pokazuje 12 filmów na dziś. Zestaw zmienia się raz na dobę, nie po odświeżeniu.
 - Wygląd „Ile masz czasu”, celowo inny niż YouTube. Wybór ma być szybki i bez czytania: najpierw czas (kwadrans, do godziny, do dwóch godzin, cały wieczór), potem najwyżej 3 filmy naraz. Na kafelku miniatura, czas i kilka słów po polsku, pełny opis dopiero po kliknięciu „O czym to jest”. Menu u góry, na telefonie pod nazwą MyTube i przesuwane palcem (bez paska na dole), krój Archivo. Zawsze ciemny wygląd, także gdy telefon lub komputer ma jasny (tło `#0d0f12`). Kolory neutralne plus niebieski `#065fd4`. Bez czerwonego i bordowego. Własna nazwa i własne logo (kot), bez logo YouTube.
@@ -13,17 +13,17 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 ## Pliki
 - `index.html`: cała strona (wygląd i działanie), bez bibliotek i budowania.
 - `filmy.js`: kanały i filmy. Nowe rzeczy dodaje się tylko tutaj.
-- `manifest.webmanifest` i `ikona-*.png`: nazwa i ikona po dodaniu strony do ekranu głównego telefonu. Ikona to zdjęcie kota, `ikona-192.png` jest też logo u góry i w karcie przeglądarki. `ikona-maska-512.png` ma szerszy kadr, bo Android przycina brzegi.
+- `manifest.webmanifest` i `ikona-*.png`: nazwa i ikona po dodaniu strony do ekranu głównego telefonu. Ikona to zdjęcie kota, `ikona-192.png` jest też logo u góry i w karcie przeglądarki. `ikona-maska-512.png` ma szerszy kadr, bo Android przycina brzegi. Adresy ikon w `index.html` i manifeście prowadzą do publicznego repozytorium (`raw.githubusercontent.com`), bo telefon pobiera ikonę bez logowania, a strona na Netlify jest prywatna. Nie zamieniaj ich na ścieżki względne ani `data:` (Safari ich nie pokazuje).
 - `CLAUDE.md`: ten opis.
 
 ## Jak dodać film
-W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, z, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `z` to kilka słów po polsku (do 45 znaków), o czym to jest. `o` to 2-3 zdania o tym, o czym jest cały film, tylko na podstawie sprawdzonego źródła. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
+W `filmy.js` dopisz linię w `FILMY`: `{id, k albo a, t, tytul, z, czas, w, d, o, skad}`. `t` musi być jednym z `TEMATY`. Na stronie nie ma przycisku do dodawania filmów, Kamil go nie chce. Filmy dodane dawniej zostają w zakładce „Dodane”, widocznej tylko wtedy, gdy coś w niej jest. Przed dodaniem sprawdź na YouTube, czy film istnieje, czy da się go osadzać, jaką ma długość i datę. `z` to kilka słów po polsku (do 45 znaków), o czym to jest. `o` to 2-3 zdania o tym, o czym jest cały film, tylko na podstawie sprawdzonego źródła. `skad` (kto poleca) wpisuj tylko z prawdziwym linkiem do polecenia.
 
 ## Jak dodać projekt albo film do projektu
 Zakładka „Projekty” zbiera filmy do tego, do konkretnego przygotowania. Tematy przychodzą jako hasła do wyszukania, filmy trzeba znaleźć i sprawdzić. W `filmy.js`: nowy projekt to linia w `PROJEKTY` `{id, n, hasla}`, a film to zwykła linia w `FILMY` z `p` (id projektu), `h` (lista tematów z `hasla`) i `j` (`pl` albo `en`), bez `t`. Na jeden temat 2-6 filmów, najlepszy pierwszy. Przy cenach i prowizjach liczy się data. Filmy z projektów nie wchodzą do „Na dziś”, ale widać je w szukaniu.
 
 ## Jak dodać kanał
-W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie przyciskiem „Dodaj film”, ale tylko w jednej przeglądarce.
+W `filmy.js` dopisz linię w `KANALY`. Potrzebny jest identyfikator `UC...` (24 znaki). Najnowsze i popularne odcinki strona pobiera sama. Kanał można też dodać na stronie, w zakładce „Kanały”, ale tylko w jednej przeglądarce.
 
 ## Co warto wiedzieć technicznie
 - Film gra przez oficjalny odtwarzacz (IFrame API) z `youtube-nocookie.com`. Z pliku na dysku YouTube zwraca błąd 153, dlatego strona musi stać pod adresem https.
