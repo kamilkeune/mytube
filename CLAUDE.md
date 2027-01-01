@@ -6,7 +6,7 @@ Prywatna strona w stylu YouTube, ale bez tego, co uzależnia. Służy do ogląda
 - Zero Shortsów: link do Shorta nie przechodzi, a film do 3 minut odpada po uruchomieniu.
 - Zero autoodtwarzania, nieskończonego przewijania i rekomendacji. Po filmie nic nie włącza się samo.
 - Strona główna pokazuje 12 filmów na dziś. Zestaw zmienia się raz na dobę, nie po odświeżeniu.
-- Wygląd „Ile masz czasu”, celowo inny niż YouTube. Wybór ma być szybki i bez czytania: najpierw czas (kwadrans, do godziny, do dwóch godzin, cały wieczór), potem najwyżej 3 filmy naraz. Na kafelku miniatura, czas i kilka słów po polsku, pełny opis dopiero po kliknięciu „O czym to jest”. Menu u góry, na telefonie pod nazwą MyTube i przesuwane palcem (bez paska na dole), krój Archivo. Kolory neutralne plus niebieski `#065fd4`. Bez czerwonego i bordowego. Własna nazwa i własne logo (kot), bez logo YouTube.
+- Wygląd „Ile masz czasu”, celowo inny niż YouTube. Wybór ma być szybki i bez czytania: najpierw czas (kwadrans, do godziny, do dwóch godzin, cały wieczór), potem najwyżej 3 filmy naraz. Na kafelku miniatura, czas i kilka słów po polsku, pełny opis dopiero po kliknięciu „O czym to jest”. Menu u góry, na telefonie pod nazwą MyTube i przesuwane palcem (bez paska na dole), krój Archivo. Zawsze ciemny wygląd, także gdy telefon lub komputer ma jasny (tło `#0d0f12`). Kolory neutralne plus niebieski `#065fd4`. Bez czerwonego i bordowego. Własna nazwa i własne logo (kot), bez logo YouTube.
 - Teksty po polsku, krótko i zwyczajnie.
 - Za darmo: GitHub Pages, bez serwera, bez płatnych usług.
 
