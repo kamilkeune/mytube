@@ -484,7 +484,13 @@ function poZmianie() {
   if (/^#kanal-/.test(location.hash)) return;
   const y = scrollY; trasa(); scrollTo(0, y);
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden || budzikNa < Infinity) synchronizuj(); });
+/* Logowanie w Netlify wygasa po godzinie, a iPhone wznawia ikonę bez wczytania strony. Po powrocie wczytaj ją wtedy od nowa,
+   chyba że otwarty jest film albo okno. Strona wczytana przed chwilą nie robi tego znowu, żeby nie wpaść w pętlę. */
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden) { if (budzikNa < Infinity) synchronizuj(); return; }
+  await synchronizuj();
+  if (chmura === "logowanie" && !teraz && !document.querySelector("dialog[open]") && !Object.keys(dyktanda).length && performance.now() > 600e3) location.reload();
+});
 addEventListener("online", () => synchronizuj());
 
 /* ================= menu ================= */
