@@ -62,14 +62,13 @@ header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px
 #menu{display:flex;gap:20px}
 #menu a{padding:10px 0;font-weight:500;white-space:nowrap;text-underline-offset:7px;text-decoration-thickness:3px}
 #menu a:hover,#menu a[aria-current=true]{text-decoration-line:underline}
-#menu small,#wiecej small{font-size:14px;color:var(--soft)}
+#menu small{font-size:14px;color:var(--soft)}
 .szukaj{display:none;flex:1}
 .szukaj input{flex:1;height:44px;padding:0 14px;border:1px solid var(--obrys);border-radius:3px 0 0 3px;background:var(--pole)}
 .szukaj button{display:grid;place-items:center;width:52px;height:44px;border-radius:0 3px 3px 0;background:var(--blok);color:#fff}
 header.szuka #menu,header.szuka .prawa{display:none}
 header.szuka .szukaj{display:flex}
 main{padding:0 var(--brzeg) 72px}
-#wiecej{display:none}
 
 /* Awatary */
 .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;position:relative;color:#fff;font-weight:600}
@@ -197,14 +196,17 @@ dialog ol{margin:8px 0 0;padding-left:20px}
 dialog .guziki{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 dialog .blad{min-height:20px;margin-top:10px}
 #toast{position:fixed;left:var(--brzeg);bottom:24px;z-index:20;padding:14px 18px;border-radius:3px;background:var(--ink);color:var(--bg);max-width:calc(100vw - 48px)}
-#dolne{display:none}
 .uwaga{padding:12px 24px;background:light-dark(#fff4c2,#4a3d00);font-weight:500}
 
 @media (max-width:1200px){
   :root{--brzeg:24px}
-  #menu a:nth-child(n+5){display:none}
-  #wiecej{display:flex;flex-wrap:wrap;gap:0 24px;padding:12px var(--brzeg) 32px;border-top:1px solid var(--line)}
-  #wiecej a{padding:10px 0;font-weight:500}
+  /* Zakładki w drugim rzędzie, pod nazwą. Gdy się nie mieszczą, przesuwa się je palcem. */
+  header,header.szuka{flex-wrap:wrap;gap:0 8px;height:auto;padding-top:6px;border-bottom:1px solid var(--line)}
+  #menu,header.szuka #menu{order:1;display:flex;flex:0 0 calc(100% + 2*var(--brzeg));gap:22px;margin:0 calc(-1*var(--brzeg));padding:0 var(--brzeg);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 var(--brzeg) calc(100% - 2*var(--brzeg)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--brzeg) calc(100% - 2*var(--brzeg)),#0000)}
+  #menu::-webkit-scrollbar{display:none}
+  #menu a{flex:none;padding:11px 0 13px}
+  #menu a:last-child{margin-right:var(--brzeg)}
+  #menu a[aria-current=true]{font-weight:700}
 }
 @media (max-width:1100px){
   .ogladam{grid-template-columns:minmax(0,1fr)}
@@ -212,10 +214,9 @@ dialog .blad{min-height:20px;margin-top:10px}
 }
 @media (max-width:700px){
   :root{--brzeg:16px}
-  header{height:56px;gap:8px}
   .logo{font-size:20px}
-  header.szuka .logo,#menu,#dodaj{display:none}
-  .tytul{margin:6px 0 14px;font-size:44px}
+  header.szuka .logo{display:none}
+  .tytul{margin:16px 0 14px;font-size:44px}
   .czas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .czas button{min-height:62px;padding:8px 14px;font-size:21px;line-height:23px}
   .czas button small{font-size:14px;line-height:18px}
@@ -237,12 +238,9 @@ dialog .blad{min-height:20px;margin-top:10px}
   .zeszyt article{grid-template-columns:82px minmax(0,1fr)}
   .zeszyt .ile{flex-direction:column;gap:2px;font-size:14px}
   .zeszyt .ile b{font-size:44px}
-  body{padding-bottom:64px}
-  #toast{bottom:80px}
-  #dolne{position:fixed;left:0;right:0;bottom:0;z-index:7;display:grid;grid-template-columns:repeat(5,auto);height:64px;background:light-dark(#111,#23272d);color:#fff}
-  #dolne a,#dolne button{display:grid;place-items:center;font-size:15px}
-  #dolne [aria-current=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 }
+@media (max-width:360px){#dodaj span+span{display:none} .logo{font-size:18px;gap:6px} .logo svg{width:26px;height:26px} header .prawa{gap:0} #dodaj{padding:0 12px}}
+@media (max-width:1200px) and (max-height:500px){header{position:static}}
 </style>
 </head>
 <body>
@@ -254,13 +252,11 @@ dialog .blad{min-height:20px;margin-top:10px}
   <form class="szukaj" id="formSzukaj" role="search"><input id="szukaj" type="search" placeholder="Szukaj" aria-label="Szukaj" autocomplete="off"><button type="submit" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
   <div class="prawa">
     <button class="ikona" id="lupa" type="button" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
-    <button class="p" id="dodaj" type="button">Dodaj film</button>
+    <button class="p" id="dodaj" type="button"><span>Dodaj</span><span>film</span></button>
     <button class="ikona" id="ustaw" type="button" aria-label="Ustawienia"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
 </header>
 <main id="tresc"></main>
-<nav id="wiecej" aria-label="Więcej"></nav>
-<nav id="dolne" aria-label="Skróty"></nav>
 <div id="toast" role="status" hidden></div>
 
 <dialog id="oknoDodaj" aria-labelledby="t1"><form id="formDodaj" novalidate>
@@ -379,8 +375,8 @@ function menu(gdzie) {
   const w = wszystkie(), p = (h, n, ile) => `<a href="#${h}" aria-current="${gdzie === h}">${n}${ile ? `&nbsp;<small>${ile}</small>` : ""}</a>`;
   const glowne = p("", "Na dziś") + p("projekty", "Projekty") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), p("moje", "Dodane", stan.moje.length), p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
   $("menu").innerHTML = glowne + reszta;
-  $("wiecej").innerHTML = reszta;
-  $("dolne").innerHTML = `${p("", "Na dziś")}${p("projekty", "Projekty")}${p("kanaly", "Kanały")}<button type="button" data-dodaj>Dodaj</button>${p("notatki", "Notatki")}`;
+  const m = $("menu"), a = m.querySelector("[aria-current=true]");
+  if (a) m.scrollLeft = a.offsetLeft - (m.clientWidth - a.offsetWidth) / 2;   // otwarta zakładka zawsze widoczna
 }
 
 /* ================= listy ================= */
