@@ -8,10 +8,11 @@
 <meta name="robots" content="noindex">
 <!-- YouTube wymaga tej informacji, inaczej odtwarzacz pokazuje błąd 153 -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" type="image/png" href="ikona-192.png">
+<!-- Ikony z GitHuba, nie z tej strony: telefon pobiera je bez logowania, a strona jest prywatna. -->
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/kamilkeune/mytube/main/ikona-192.png">
 <!-- Ekran główny telefonu -->
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/kamilkeune/mytube/main/ikona-180.png">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d0f12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -240,7 +241,7 @@ dialog .blad{min-height:20px;margin-top:10px}
   .zeszyt .ile{flex-direction:column;gap:2px;font-size:14px}
   .zeszyt .ile b{font-size:44px}
 }
-@media (max-width:360px){#dodaj span+span{display:none} .logo{font-size:18px;gap:6px} .logo img{width:30px;height:30px} header .prawa{gap:0} #dodaj{padding:0 12px}}
+@media (max-width:360px){.logo{font-size:18px;gap:6px} .logo img{width:30px;height:30px} header .prawa{gap:0}}
 @media (max-width:1200px) and (max-height:500px){header{position:static}}
 </style>
 </head>
@@ -253,7 +254,6 @@ dialog .blad{min-height:20px;margin-top:10px}
   <form class="szukaj" id="formSzukaj" role="search"><input id="szukaj" type="search" placeholder="Szukaj" aria-label="Szukaj" autocomplete="off"><button type="submit" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
   <div class="prawa">
     <button class="ikona" id="lupa" type="button" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
-    <button class="p" id="dodaj" type="button"><span>Dodaj</span><span>film</span></button>
     <button class="ikona" id="ustaw" type="button" aria-label="Ustawienia"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
 </header>
@@ -261,9 +261,9 @@ dialog .blad{min-height:20px;margin-top:10px}
 <div id="toast" role="status" hidden></div>
 
 <dialog id="oknoDodaj" aria-labelledby="t1"><form id="formDodaj" novalidate>
-  <h2 id="t1">Dodaj film albo kanał</h2>
-  <p class="szary">Film: wklej jego link z YouTube. Kanał: wejdź na niego w YouTube, otwórz opis, kliknij „Udostępnij kanał”, potem „Skopiuj identyfikator kanału” i wklej go tutaj.</p>
-  <label>Link do filmu albo identyfikator kanału <input id="link" type="text" autocomplete="off" placeholder="https://www.youtube.com/watch?v=..."></label>
+  <h2 id="t1">Dodaj kanał</h2>
+  <p class="szary">Wejdź na kanał w YouTube, otwórz opis, kliknij „Udostępnij kanał”, potem „Skopiuj identyfikator kanału” i wklej go tutaj.</p>
+  <label>Identyfikator kanału <input id="link" type="text" autocomplete="off" placeholder="UC..."></label>
   <p class="blad" id="bladDodaj" role="alert"></p>
   <div class="guziki"><button class="p mocny" type="submit">Dodaj</button><button class="p" type="button" data-zamknij>Anuluj</button></div>
 </form></dialog>
@@ -277,7 +277,7 @@ dialog .blad{min-height:20px;margin-top:10px}
   <p class="szary" style="margin-top:8px">Klucz zostaje tylko w tej przeglądarce i nie trafia do kopii.</p>
   <p class="blad" id="bladKlucz" role="alert"></p>
   <div class="guziki"><button class="p mocny" type="submit">Zapisz klucz</button><button class="p" type="button" id="usunKlucz">Usuń klucz</button></div></form>
-  <h3>Kopia notatek, podsumowań i dodanych filmów</h3>
+  <h3>Kopia notatek i podsumowań</h3>
   <div class="guziki"><button class="p" id="kopia" type="button">Pobierz kopię</button><button class="p" id="wczytaj" type="button">Wczytaj kopię</button><input id="plik" type="file" accept=".json,application/json" hidden></div>
   <div class="guziki"><button class="p" type="button" data-zamknij>Zamknij</button></div>
 </dialog>
@@ -374,7 +374,7 @@ const zestaw = () => {
 /* ================= menu ================= */
 function menu(gdzie) {
   const w = wszystkie(), p = (h, n, ile) => `<a href="#${h}" aria-current="${gdzie === h}">${n}${ile ? `&nbsp;<small>${ile}</small>` : ""}</a>`;
-  const glowne = p("", "Na dziś") + p("projekty", "Projekty") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), p("moje", "Dodane", stan.moje.length), p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
+  const glowne = p("", "Na dziś") + p("projekty", "Projekty") + p("kanaly", "Kanały") + p("notatki", "Notatki"), reszta = [p("trwa", "W trakcie", w.filter(trwa).length), stan.moje.length ? p("moje", "Dodane", stan.moje.length) : "", p("obejrzane", "Obejrzane", Object.keys(stan.gotowe).length)].join("");
   $("menu").innerHTML = glowne + reszta;
   const m = $("menu"), a = m.querySelector("[aria-current=true]");
   if (a) m.scrollLeft = a.offsetLeft - (m.clientWidth - a.offsetWidth) / 2;   // otwarta zakładka zawsze widoczna
@@ -419,7 +419,7 @@ function wyniki() {
   const s = prosto(fraza).split(/\s+/).filter(Boolean);
   const w = naPolce().filter(f => { const t = prosto([f.tytul, f.z, f.a, f.o, f.t, ...(f.h || [])].join(" ")); return s.every(x => t.includes(x)); });
   const k = kanaly().filter(x => { const t = prosto(x.n + " " + (x.o || "")); return s.every(y => t.includes(y)); });
-  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
+  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube."));
 }
 const listaKanalow = () => { $("tresc").innerHTML = `<div class="naglowek"><h1>Kanały</h1><button class="p" type="button" data-dodaj>Dodaj kanał</button></div>` + [...TEMATY, ""].map(t => { const w = kanaly().filter(k => (k.t || "") === t); return w.length ? `<div class="naglowek"><h2>${t || "Dodane przeze mnie"}</h2></div>${w.map(k => `<a class="wlasciciel" style="padding:10px 0" href="#kanal-${k.id}">${avatar(k.n, k.a)}<span>${esc(k.n)}<br><span class="szary" style="font-size:14px;font-weight:400">${esc(k.o || "")}</span></span></a>`).join("")}` : ""; }).join(""); };
 const prostaLista = (tytul, w, brak) => { $("tresc").innerHTML = `<div class="naglowek"><h1>${tytul}</h1></div>` + (w.length ? lista(w) : pusto("Jeszcze nic", brak)); };
@@ -486,7 +486,7 @@ const skocz = s => { if (gracz && gracz.seekTo) { gracz.seekTo(s, true); try { g
 
 function film(id, od) {
   const f = znajdz(id), nr = wejscie;
-  if (!f) { $("tresc").innerHTML = pusto("Nie ma tego filmu", "Możesz go dodać linkiem z YouTube.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`); return; }
+  if (!f) { $("tresc").innerHTML = pusto("Nie ma tego filmu", "Link może być stary albo niepełny.", `<a class="p mocny" href="#">Wróć na główną</a>`); return; }
   teraz = id; edycja = -1; document.title = f.tytul + " - MyTube";
   const k = f.k && kanal(f.k), info = [f.sek && dlugo(f.sek), f.w && `${f.w} wyświetleń`, f.d && kiedy(f.d), f.t].filter(Boolean).join(", ");
   panel = stan.podsum[id] || prace[id] ? "podsum" : stan.notatki[id] ? "notatki" : panel;
@@ -732,19 +732,11 @@ async function skroc(id) {
   rysujDyktafon();
 }
 
-/* ================= dodawanie ================= */
+/* ================= dodawanie kanału ================= */
 function rozpoznaj(tekst) {
-  let t = tekst.trim(); if (!t) return {blad:"Wklej link do filmu albo identyfikator kanału."};
-  let m = t.match(/^(UC[\w-]{22})$/) || t.match(/youtube\.com\/channel\/(UC[\w-]{22})/i); if (m) return {kanal:m[1]};
-  if (/^[\w-]{11}$/.test(t)) return {id:t};
-  if (!/^https?:\/\//i.test(t)) t = "https://" + t;
-  let u; try { u = new URL(t); } catch { return {blad:"To nie wygląda na link. Skopiuj adres filmu z YouTube."}; }
-  const h = u.hostname.replace(/^(www|m|music)\./, "");
-  if (!["youtube.com","youtu.be","youtube-nocookie.com"].includes(h)) return {blad:"To nie jest link z YouTube."};
-  if (/^\/shorts(\/|$)/.test(u.pathname)) return {blad:"To Short. Tu nie wejdzie."};
-  if (/^\/(@|c\/|user\/)/.test(u.pathname)) return {blad:"To link do kanału. Potrzebuję jego identyfikatora: opis kanału, „Udostępnij kanał”, „Skopiuj identyfikator kanału”."};
-  const id = h === "youtu.be" ? u.pathname.slice(1, 12) : u.searchParams.get("v") || (u.pathname.match(/^\/(?:embed|live|v)\/([\w-]{11})/) || [])[1];
-  return id && /^[\w-]{11}$/.test(id) ? {id} : {blad:"Ten link nie prowadzi do jednego filmu. Otwórz film i skopiuj jego adres."};
+  const t = tekst.trim(), m = t.match(/^(UC[\w-]{22})$/) || t.match(/youtube\.com\/channel\/(UC[\w-]{22})/i);
+  if (m) return {kanal:m[1]};
+  return {blad:t ? "To nie jest identyfikator kanału. Zaczyna się od UC: opis kanału, „Udostępnij kanał”, „Skopiuj identyfikator kanału”." : "Wklej identyfikator kanału."};
 }
 const idz = h => location.hash === "#" + h ? trasa() : location.hash = h;
 const otworzDodaj = () => { $("formDodaj").reset(); $("bladDodaj").textContent = ""; $("oknoDodaj").showModal(); $("link").focus(); };
@@ -753,20 +745,13 @@ $("formDodaj").onsubmit = async e => {
   e.preventDefault();
   const w = rozpoznaj($("link").value);
   if (w.blad) { $("bladDodaj").textContent = w.blad; $("link").focus(); return; }
-  if (w.kanal) {
-    if (!kanaly().some(k => k.id === w.kanal)) {
-      const g = $("formDodaj").querySelector("[type=submit]"), tmp = document.createElement("div"); g.disabled = true; $("bladDodaj").replaceChildren(tmp);
-      try { const f = await pobierzListe({id:w.kanal}, "nowe", tmp); stan.kanaly.push({id:w.kanal, u:w.kanal, n:f[0][2] || "Kanał", t:"", o:""}); zapisz(); }
-      catch { $("bladDodaj").textContent = "Nie znalazłem długich filmów na tym kanale. Sprawdź identyfikator."; return; }
-      finally { g.disabled = false; }
-    }
-    $("oknoDodaj").close(); zakladkaKanalu = "nowe"; return idz("kanal-" + w.kanal);
+  if (!kanaly().some(k => k.id === w.kanal)) {
+    const g = $("formDodaj").querySelector("[type=submit]"), tmp = document.createElement("div"); g.disabled = true; $("bladDodaj").replaceChildren(tmp);
+    try { const f = await pobierzListe({id:w.kanal}, "nowe", tmp); stan.kanaly.push({id:w.kanal, u:w.kanal, n:f[0][2] || "Kanał", t:"", o:""}); zapisz(); }
+    catch { $("bladDodaj").textContent = "Nie znalazłem długich filmów na tym kanale. Sprawdź identyfikator."; return; }
+    finally { g.disabled = false; }
   }
-  if (!naPolce().some(f => f.id === w.id)) {
-    stan.moje.unshift({id:w.id, tytul:"", a:"", sek:0}); zapisz();
-    opisFilmu(w.id).then(o => { const m = stan.moje.find(f => f.id === w.id); if (o && m && !m.tytul) { m.tytul = o.title; m.a = o.author_name; zapisz(); if (teraz === w.id) { $("tytulFilmu").textContent = o.title; $("autorFilmu").textContent = o.author_name; } } });
-  }
-  $("oknoDodaj").close(); idz("film-" + w.id);
+  $("oknoDodaj").close(); zakladkaKanalu = "nowe"; idz("kanal-" + w.kanal);
 };
 $("formKlucz").onsubmit = e => { e.preventDefault(); const k = $("klucz").value.trim(); if (!/^[\w.-]{20,}$/.test(k)) { $("bladKlucz").textContent = "To nie wygląda na klucz Gemini. Skopiuj go w całości."; return; } try { localStorage.setItem("mytube-klucz", k); } catch {} $("oknoUstaw").close(); toast("Klucz zapisany."); rysujPanel(); };
 $("usunKlucz").onclick = () => { try { localStorage.removeItem("mytube-klucz"); } catch {} $("klucz").value = ""; toast("Klucz usunięty."); rysujPanel(); };
@@ -778,7 +763,7 @@ $("plik").onchange = async e => { const p = e.target.files[0]; e.target.value = 
 document.addEventListener("click", e => {
   const c = s => e.target.closest(s); let g;
   if (c("[data-zamknij]")) return c("dialog").close();
-  if (c("[data-dodaj]") || c("#dodaj")) return otworzDodaj();
+  if (c("[data-dodaj]")) return otworzDodaj();
   if (c("[data-ustaw]") || c("#ustaw")) return otworzUstaw();
   if (g = c("[data-czas]")) { ileCzasu = Number(g.dataset.czas); pisz("mytube-czas", ileCzasu); pokazane = NARAZ; glowna(); document.querySelector(`[data-czas="${ileCzasu}"]`)?.focus({preventScroll:true}); return; }
   if (g = c("[data-projekt],[data-haslo]")) {
@@ -840,7 +825,7 @@ function trasa() {
   if (h === "projekty") { pokazane = NARAZ; return projekty(); }
   if (h === "notatki") return zeszyt();
   if (h === "trwa") return prostaLista("W trakcie", wszystkie().filter(trwa), "Zaczęte filmy zapamiętają tu miejsce, w którym skończysz.");
-  if (h === "moje") return prostaLista("Dodane przeze mnie", wszystkie().filter(f => f.moj), "Kliknij „Dodaj film” i wklej link z YouTube.");
+  if (h === "moje") return prostaLista("Dodane przeze mnie", wszystkie().filter(f => f.moj), "Nie masz tu żadnych filmów.");
   if (h === "obejrzane") return prostaLista("Obejrzane", wszystkie().filter(f => stan.gotowe[f.id]), "Obejrzane filmy zbierają się tutaj.");
   if (h === "szukaj" && fraza) return wyniki();
   glowna();

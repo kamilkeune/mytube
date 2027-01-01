@@ -8,8 +8,8 @@
   "background_color": "#0d0f12",
   "theme_color": "#0d0f12",
   "icons": [
-    {"src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "https://raw.githubusercontent.com/kamilkeune/mytube/main/ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "https://raw.githubusercontent.com/kamilkeune/mytube/main/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "https://raw.githubusercontent.com/kamilkeune/mytube/main/ikona-maska-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
