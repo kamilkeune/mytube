@@ -100,6 +100,9 @@ main{padding:0 var(--brzeg) 72px}
 .film>a:hover h3{text-decoration:underline;text-underline-offset:3px}
 .film p{margin-top:4px;font-size:15px;line-height:21px;color:var(--soft)}
 .film .zrodlo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.film{display:flow-root}
+.film .dopisz{float:right;min-height:44px;padding:0;color:var(--akcent);font-size:15px;font-weight:600}
+.film .dopisz:disabled{color:var(--soft);cursor:default}
 .film .stan{color:var(--ink);font-weight:600}
 .film summary{display:inline-flex;align-items:center;min-height:44px;color:var(--akcent);font-size:15px;font-weight:600;cursor:pointer;list-style:none}
 .film summary::-webkit-details-marker{display:none}
@@ -249,7 +252,7 @@ dialog .blad{min-height:20px;margin-top:10px}
 <header id="gora">
   <a class="logo" href="#" aria-label="MyTube, strona główna"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#065fd4"/><path d="M11 10h3.500v12H11zM17.500 10H21v12h-3.500z" fill="#fff"/></svg>MyTube</a>
   <nav id="menu" aria-label="Menu"></nav>
-  <form class="szukaj" id="formSzukaj" role="search"><input id="szukaj" type="search" placeholder="Szukaj" aria-label="Szukaj" autocomplete="off"><button type="submit" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
+  <form class="szukaj" id="formSzukaj" role="search"><input id="szukaj" type="search" placeholder="Szukaj w YouTube i MyTube" enterkeyhint="search" aria-label="Szukaj" autocomplete="off"><button type="submit" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button></form>
   <div class="prawa">
     <button class="ikona" id="lupa" type="button" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
     <button class="p" id="dodaj" type="button"><span>Dodaj</span><span>film</span></button>
@@ -276,6 +279,13 @@ dialog .blad{min-height:20px;margin-top:10px}
   <p class="szary" style="margin-top:8px">Klucz zostaje tylko w tej przeglądarce i nie trafia do kopii.</p>
   <p class="blad" id="bladKlucz" role="alert"></p>
   <div class="guziki"><button class="p mocny" type="submit">Zapisz klucz</button><button class="p" type="button" id="usunKlucz">Usuń klucz</button></div></form>
+  <h3>Szukanie w całym YouTube</h3>
+  <p class="szary">Potrzebny jest drugi darmowy klucz. Ten od Gemini tu nie zadziała.</p>
+  <ol class="szary"><li>Otwórz <a class="link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API</a>, u góry wybierz ten sam projekt co dla Gemini i kliknij „Włącz” (Enable).</li><li>Wejdź w <a class="link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Dane logowania</a> (Credentials), kliknij „Utwórz dane logowania”, potem „Klucz interfejsu API” (API key).</li><li>W ograniczeniach klucza zaznacz tylko „YouTube Data API v3”, utwórz klucz i wklej go poniżej.</li></ol>
+  <form id="formKluczYT"><label>Klucz YouTube <input id="kluczYT" type="password" autocomplete="off" spellcheck="false"></label>
+  <p class="szary" style="margin-top:8px">Zostaje tylko w tej przeglądarce. Wystarcza na około 50 wyszukiwań dziennie.</p>
+  <p class="blad" id="bladKluczYT" role="alert"></p>
+  <div class="guziki"><button class="p mocny" type="submit">Zapisz klucz</button><button class="p" type="button" id="usunKluczYT">Usuń klucz</button></div></form>
   <h3>Kopia notatek, podsumowań i dodanych filmów</h3>
   <div class="guziki"><button class="p" id="kopia" type="button">Pobierz kopię</button><button class="p" id="wczytaj" type="button">Wczytaj kopię</button><input id="plik" type="file" accept=".json,application/json" hidden></div>
   <div class="guziki"><button class="p" type="button" data-zamknij>Zamknij</button></div>
@@ -295,7 +305,7 @@ const obiekt = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
 const popraw = d => {
   d = obiekt(d);
   const s = {moje:[], kanaly:[], czas:obiekt(d.czas), gotowe:obiekt(d.gotowe), notatki:{}, podsum:obiekt(d.podsum), meta:obiekt(d.meta), tempo:Number(d.tempo) || 1};
-  if (Array.isArray(d.moje)) s.moje = d.moje.filter(f => f && /^[\w-]{11}$/.test(f.id)).map(f => ({id:f.id, tytul:String(f.tytul || ""), a:String(f.a || f.autor || ""), sek:Number(f.sek) || 0}));
+  if (Array.isArray(d.moje)) s.moje = d.moje.filter(f => f && /^[\w-]{11}$/.test(f.id)).map(f => ({id:f.id, tytul:String(f.tytul || ""), a:String(f.a || f.autor || ""), sek:Number(f.sek) || 0, ...(f.o ? {o:String(f.o)} : {})}));
   if (Array.isArray(d.kanaly)) s.kanaly = d.kanaly.filter(k => k && /^UC[\w-]{22}$/.test(k.id)).map(k => ({id:k.id, u:k.id, n:String(k.n || "Kanał"), t:"", o:""}));
   for (const [id, n] of Object.entries(obiekt(d.notatki))) {
     if (typeof n === "string" && n.trim()) s.notatki[id] = [{t:null, tekst:n}];            // stary format
@@ -307,6 +317,9 @@ let stan = popraw(czytaj("mytube") || czytaj("dlugi-metraz-v1"));
 let schowek = obiekt(czytaj("mytube-kanaly"));      // pobrane listy odcinków
 const zapisz = () => pisz("mytube", stan);
 const klucz = () => { try { return localStorage.getItem("mytube-klucz") || ""; } catch { return ""; } };
+const kluczYT = () => { try { return localStorage.getItem("mytube-klucz-yt") || ""; } catch { return ""; } };
+/* Wyniki z YouTube żyją do zamknięcia karty: {fraza: [filmy]} */
+let zYT = {}; try { zYT = obiekt(JSON.parse(sessionStorage.getItem("mytube-yt"))); } catch {}
 
 /* ================= drobne funkcje ================= */
 const $ = id => document.getElementById(id);
@@ -335,6 +348,7 @@ const wszystkie = () => {
   stan.moje.forEach(f => dodaj({...f, moj:1, tytul:f.tytul || "Nowy film"}));
   FILMY.forEach(dodaj);
   for (const k of kanaly()) for (const lista of Object.values(obiekt(schowek[k.id]))) (lista.f || []).forEach(([id, tytul]) => dodaj({id, tytul, k:k.u, swiezy:1}));
+  Object.values(zYT).flat().forEach(f => dodaj({...f, zPamieci:1}));
   for (const [id, x] of Object.entries(stan.meta)) dodaj({...x, id, zPamieci:1});
   return [...m.values()];
 };
@@ -351,11 +365,11 @@ const opis = f => f.o || (stan.podsum[f.id] || {}).skrot || "";
 const dlugo = s => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m/60)} godz.${m%60 ? ` ${m%60} min` : ""}`; };
 const foto = f => `<span class="foto"><img src="https://i.ytimg.com/vi/${f.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${trwa(f) && f.sek ? `<span class="postep"><i style="width:${Math.min(100, Math.max(3, stan.czas[f.id]/f.sek*100))}%"></i></span>` : ""}</span>`;
 /* Kafelek do szybkiego wyboru: obraz, czas, o czym to w kilku słowach. Pełny opis dopiero po kliknięciu. */
-const kafelek = f => {
+const kafelek = (f, dopisz) => {
   const o = opis(f), s = stan.gotowe[f.id] ? "Obejrzane" : trwa(f) && f.sek ? `Zostało ${dlugo(Math.max(60, f.sek - stan.czas[f.id]))}` : "";
-  return `<article class="film${stan.gotowe[f.id] ? " gotowy" : ""}"><a href="#film-${f.id}">${foto(f)}<div>${ile(f)}<h3>${esc(f.z || f.tytul)}</h3><p class="zrodlo">${esc(f.a)}</p>${s ? `<p class="stan">${s}</p>` : ""}</div></a>${o || f.z ? `<details><summary>O czym to jest</summary>${f.z ? `<p><b>${esc(f.tytul)}</b></p>` : ""}${o ? `<p>${esc(o)}</p>` : ""}</details>` : ""}</article>`;
+  return `<article class="film${stan.gotowe[f.id] ? " gotowy" : ""}"><a href="#film-${f.id}">${foto(f)}<div>${ile(f)}<h3>${esc(f.z || f.tytul)}</h3><p class="zrodlo">${esc(f.a)}</p>${s ? `<p class="stan">${s}</p>` : ""}</div></a>${dopisz === true ? `<button class="dopisz" type="button" data-dopisz="${f.id}"${f.zPamieci ? `>Dodaj do moich` : ` disabled>Masz w MyTube`}</button>` : ""}${o || f.z ? `<details><summary>O czym to jest</summary>${f.z ? `<p><b>${esc(f.tytul)}</b></p>` : ""}${o ? `<p>${esc(o)}</p>` : ""}</details>` : ""}</article>`;
 };
-const lista = (w, trzy) => `<div class="lista-f${trzy ? " trzy" : ""}">${w.map(kafelek).join("")}</div>`;
+const lista = (w, trzy, dopisz) => `<div class="lista-f${trzy ? " trzy" : ""}">${w.map(f => kafelek(f, dopisz)).join("")}</div>`;
 const GRUPY = [["Kwadrans", "do 20 min", 20], ["Do godziny", "21–60 min", 60], ["Do dwóch godzin", "1–2 godz.", 120], ["Cały wieczór", "ponad 2 godz.", Infinity]];
 const wGrupie = (w, i) => i === 4 ? w.filter(f => !f.sek) : w.filter(f => f.sek && minuty(f) <= GRUPY[i][2] && (!i || minuty(f) > GRUPY[i-1][2]));
 const pusto = (h, p, g = "") => `<div class="pusto"><h2>${h}</h2><p class="szary">${p}</p>${g}</div>`;
@@ -414,11 +428,32 @@ function projekty() {
   ${zostalo > 0 ? `<button class="p wiecej" type="button" id="wiecejFilmow">Pokaż jeszcze ${Math.min(NARAZ, zostalo)}</button>` : ""}`;
   document.querySelectorAll(".hasla [aria-pressed=true]").forEach(b => { const r = b.parentElement; r.scrollLeft = b.offsetLeft - r.offsetLeft - 16; });
 }
+/* Szukanie: cały YouTube (oficjalne YouTube Data API) albo tylko to, co jest w MyTube */
+let gdzieSzukam = "", ytCzas = -1, ytIle = NARAZ;
+const nowaFraza = () => { ytCzas = -1; ytIle = NARAZ; };
 function wyniki() {
-  const s = prosto(fraza).split(/\s+/).filter(Boolean);
+  const s = prosto(fraza).split(/\s+/).filter(Boolean), nr = wejscie, yt = (gdzieSzukam || (kluczYT() ? "yt" : "moje")) === "yt";
   const w = naPolce().filter(f => { const t = prosto([f.tytul, f.z, f.a, f.o, f.t, ...(f.h || [])].join(" ")); return s.every(x => t.includes(x)); });
   const k = kanaly().filter(x => { const t = prosto(x.n + " " + (x.o || "")); return s.every(y => t.includes(y)); });
-  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>${k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("")}` + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Szukam tylko w tym, co masz w MyTube. Jeśli znasz dobry film, dodaj go linkiem.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`));
+  $("tresc").innerHTML = `<div class="naglowek"><h1>Wyniki dla „${esc(fraza)}”</h1></div>
+  <div class="zakladki" role="tablist">${[["yt","Cały YouTube"],["moje",`W MyTube (${w.length + k.length})`]].map(([z, n]) => `<button type="button" role="tab" data-szukam="${z}" aria-selected="${(z === "yt") === yt}">${n}</button>`).join("")}</div><div id="wyniki"></div>`;
+  if (!yt) { $("wyniki").innerHTML = k.map(x => `<a class="wlasciciel" style="padding:8px 0" href="#kanal-${x.id}">${avatar(x.n, x.a)}${esc(x.n)}</a>`).join("") + (w.length ? lista(w) : k.length ? "" : pusto("Nic nie znalazłem", "Tego nie masz jeszcze w MyTube.", `<button class="p mocny" type="button" data-szukam="yt">Szukaj w całym YouTube</button>`)); return; }
+  if (Object.hasOwn(zYT, fraza)) return wynikiYT();
+  if (!kluczYT()) { $("wyniki").innerHTML = pusto("Potrzebny darmowy klucz", "Raz wklejasz klucz YouTube w ustawieniach i szukasz w całym YouTube. Instrukcja jest na miejscu.", `<button class="p mocny" type="button" data-ustaw="kluczYT">Wklej klucz</button>`); return; }
+  $("wyniki").innerHTML = `<p class="koniec" role="status">Szukam w YouTube</p>`;
+  const q = fraza;
+  szukajYT(q).then(f => {
+    const stare = Object.entries(zYT).filter(([x]) => x !== q).slice(-9); zYT = Object.fromEntries([...stare, [q, f]]);
+    try { sessionStorage.setItem("mytube-yt", JSON.stringify(zYT)); } catch {}
+    if (nr === wejscie && $("wyniki")) wynikiYT();
+  }).catch(x => { if (nr === wejscie) $("wyniki").innerHTML = pusto("Nie udało się", esc(x.message), x.klucz ? `<button class="p mocny" type="button" data-ustaw="kluczYT">Otwórz ustawienia</button>` : `<button class="p mocny" type="button" data-szukam="yt">Spróbuj jeszcze raz</button>`); });
+}
+function wynikiYT() {
+  const w = zYT[fraza], l = ytCzas < 0 ? w : wGrupie(w, ytCzas), zostalo = l.length - ytIle;
+  if (!w.length) { $("wyniki").innerHTML = pusto("Nic nie znalazłem", "Spróbuj innych słów."); return; }
+  $("wyniki").innerHTML = `<div class="hasla" role="group" aria-label="Czas">${[["Dowolny czas"], ...GRUPY].map(([n], i) => i && !wGrupie(w, i - 1).length ? "" : `<button class="p" type="button" data-ytczas="${i - 1}" aria-pressed="${i - 1 === ytCzas}">${n}</button>`).join("")}</div>
+  ${lista(l.slice(0, ytIle).map(f => znajdz(f.id)), true, true)}
+  ${zostalo > 0 ? `<button class="p wiecej" type="button" id="wiecejYT">Pokaż jeszcze ${Math.min(NARAZ, zostalo)}</button>` : `<p class="koniec">To wszystko. Jeśli nie ma tego, czego szukasz, wpisz inne słowa.</p>`}`;
 }
 const listaKanalow = () => { $("tresc").innerHTML = `<div class="naglowek"><h1>Kanały</h1><button class="p" type="button" data-dodaj>Dodaj kanał</button></div>` + [...TEMATY, ""].map(t => { const w = kanaly().filter(k => (k.t || "") === t); return w.length ? `<div class="naglowek"><h2>${t || "Dodane przeze mnie"}</h2></div>${w.map(k => `<a class="wlasciciel" style="padding:10px 0" href="#kanal-${k.id}">${avatar(k.n, k.a)}<span>${esc(k.n)}<br><span class="szary" style="font-size:14px;font-weight:400">${esc(k.o || "")}</span></span></a>`).join("")}` : ""; }).join(""); };
 const prostaLista = (tytul, w, brak) => { $("tresc").innerHTML = `<div class="naglowek"><h1>${tytul}</h1></div>` + (w.length ? lista(w) : pusto("Jeszcze nic", brak)); };
@@ -447,6 +482,33 @@ async function pobierzListe(k, rodzaj, miejsce) {
   return f;
 }
 const opisFilmu = async id => { try { const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v=" + id)}`); return r.ok ? await r.json() : null; } catch { return null; } };
+
+/* Dwa szukania naraz: filmy 4-20 min i dłuższe. Dzięki temu Shorty w ogóle nie przychodzą. Limit Google: 100 szukań dziennie, czyli 50 fraz. */
+async function daneYT(co, p) {
+  let r, j;
+  try { r = await fetch(`https://www.googleapis.com/youtube/v3/${co}?${new URLSearchParams(p)}`, {headers:{"x-goog-api-key":kluczYT()}}); j = await r.json(); }
+  catch { throw new Error("Brak połączenia z YouTube. Sprawdź internet."); }
+  if (r.ok) return j.items || [];
+  const b = JSON.stringify(j), zly = t => Object.assign(new Error(t), {klucz:true});
+  if (/SERVICE_DISABLED|accessNotConfigured/.test(b)) throw zly("YouTube Data API nie jest jeszcze włączone. Włącz je w Google (krok 1 w ustawieniach) i odczekaj kilka minut.");
+  if (/API_KEY_SERVICE_BLOCKED/.test(b)) throw zly("Ten klucz nie ma dostępu do YouTube. Zrób osobny klucz według instrukcji w ustawieniach.");
+  if (/quotaExceeded|dailyLimitExceeded|RATE_LIMIT_EXCEEDED|rateLimitExceeded/.test(b) || r.status === 429) throw new Error("Darmowy limit szukania się skończył. Odnawia się codziennie około 9:00 rano.");
+  if (/API_KEY|keyInvalid|API key/i.test(b) || r.status === 401) throw zly("Klucz YouTube nie działa. Wklej go jeszcze raz w ustawieniach.");
+  throw new Error("YouTube nie odpowiedział poprawnie. Spróbuj za chwilę.");
+}
+const skrocOpis = t => { t = String(t || "").split("\n").map(x => x.trim()).filter(x => x && !/https?:\/\/|www\./i.test(x)).join(" "); return t.length > 280 ? t.slice(0, 280).replace(/\s+\S*$/, "") + "…" : t; };
+const liczba = n => { n = Number(n) || 0; return n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/, "").replace(".", ",") + " mln" : n >= 1e3 ? Math.round(n/1e3) + " tys." : n ? String(n) : ""; };
+async function szukajYT(q) {
+  const listy = await Promise.all(["medium", "long"].map(d => daneYT("search", {part:"id", type:"video", q, maxResults:25, videoDuration:d, videoEmbeddable:"true", videoSyndicated:"true", regionCode:"PL"})));
+  const ids = [...new Set(Array.from({length:25}, (_, i) => listy.map(l => l[i]?.id?.videoId)).flat().filter(Boolean))];
+  if (!ids.length) return [];
+  const m = new Map((await daneYT("videos", {part:"snippet,contentDetails,statistics,status", id:ids.join(",")})).map(v => [v.id, v]));
+  return ids.map(id => m.get(id)).filter(Boolean).map(v => {
+    const c = (v.contentDetails?.duration || "").match(/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/) || [], [d, h, mi, s] = c.slice(1).map(x => Number(x) || 0);
+    const k = kanaly().find(x => x.id === v.snippet.channelId);
+    return {id:v.id, tytul:v.snippet.title, a:v.snippet.channelTitle, ...(k ? {k:k.u} : {}), sek:c.length ? d*86400 + h*3600 + mi*60 + s : 0, d:(v.snippet.publishedAt || "").slice(0, 10), w:liczba(v.statistics?.viewCount), o:skrocOpis(v.snippet.description), gra:v.status?.embeddable !== false && (v.snippet.liveBroadcastContent || "none") === "none"};
+  }).filter(f => f.gra && f.sek > SHORT_MAX).map(({gra, ...f}) => f);
+}
 
 let zakladkaKanalu = "nowe";
 async function stronaKanalu(id) {
@@ -483,6 +545,7 @@ const guzikYT = id => `<a class="p" href="https://www.youtube.com/watch?v=${id}"
 const status = () => { const g = $("obejrzane"); if (g) { const t = !!stan.gotowe[teraz]; g.setAttribute("aria-pressed", t); g.textContent = t ? "Obejrzane" : "Oznacz jako obejrzane"; } };
 const skocz = s => { if (gracz && gracz.seekTo) { gracz.seekTo(s, true); try { gracz.playVideo(); } catch {} if (innerWidth <= 1100) scrollTo({top:0, behavior:"smooth"}); } };
 
+const USUN = `<button class="p" type="button" id="usun">Usuń</button>`;
 function film(id, od) {
   const f = znajdz(id), nr = wejscie;
   if (!f) { $("tresc").innerHTML = pusto("Nie ma tego filmu", "Możesz go dodać linkiem z YouTube.", `<button class="p mocny" type="button" data-dodaj>Dodaj film</button>`); return; }
@@ -493,7 +556,7 @@ function film(id, od) {
     <div class="ekran" id="ekran"><div class="napis"><p>Wczytuję film</p></div></div>
     <h1 id="tytulFilmu">${esc(f.tytul)}</h1>
     <div class="rzad"><${k ? `a href="#kanal-${k.id}"` : "div"} class="wlasciciel">${avatar(f.a, k && k.a)}<span id="autorFilmu">${esc(f.a)}</span></${k ? "a" : "div"}>
-    <div class="akcje"><button class="p" type="button" data-skok="-15" aria-label="Cofnij 15 sekund">−15 s</button><button class="p" type="button" data-skok="30" aria-label="Do przodu 30 sekund">+30 s</button><button class="p" type="button" id="tempo" aria-label="Prędkość"></button><button class="p" type="button" id="obejrzane"></button>${f.moj ? `<button class="p" type="button" id="usun">Usuń</button>` : ""}</div></div>
+    <div class="akcje"><button class="p" type="button" data-skok="-15" aria-label="Cofnij 15 sekund">−15 s</button><button class="p" type="button" data-skok="30" aria-label="Do przodu 30 sekund">+30 s</button><button class="p" type="button" id="tempo" aria-label="Prędkość"></button><button class="p" type="button" id="obejrzane"></button>${f.moj ? USUN : f.zPamieci ? `<button class="p" type="button" data-dopisz="${id}">Dodaj do moich</button>` : ""}</div></div>
     ${info || f.o || f.skad ? `<div class="opis">${info ? `<p><b>${esc(info)}</b></p>` : ""}${f.o ? `<p>${esc(f.o)}</p>` : ""}${f.skad ? `<div><b>Kto poleca${f.seria ? " (cały podcast)" : ""}</b><ul>${f.skad.map(([n, u]) => `<li><a class="link" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></div>` : ""}</div>` : ""}
   </div><aside class="panel"><div class="zakladki" role="tablist"><button type="button" role="tab" data-panel="podsum">Podsumowanie</button><button type="button" role="tab" data-panel="notatki">Notatki</button></div><div class="dyktafon" id="dyktafon" hidden></div><div class="srodek" id="srodek"></div></aside></div>`;
   $("tempo").textContent = tempoTekst(); status(); rysujPanel();
@@ -747,7 +810,7 @@ function rozpoznaj(tekst) {
 }
 const idz = h => location.hash === "#" + h ? trasa() : location.hash = h;
 const otworzDodaj = () => { $("formDodaj").reset(); $("bladDodaj").textContent = ""; $("oknoDodaj").showModal(); $("link").focus(); };
-const otworzUstaw = () => { $("klucz").value = klucz(); $("bladKlucz").textContent = ""; $("oknoUstaw").showModal(); };
+const otworzUstaw = pole => { $("klucz").value = klucz(); $("kluczYT").value = kluczYT(); $("bladKlucz").textContent = $("bladKluczYT").textContent = ""; $("oknoUstaw").showModal(); if (pole) { $(pole).focus({preventScroll:true}); $(pole).form.previousElementSibling.previousElementSibling.previousElementSibling.scrollIntoView(); } };
 $("formDodaj").onsubmit = async e => {
   e.preventDefault();
   const w = rozpoznaj($("link").value);
@@ -769,6 +832,8 @@ $("formDodaj").onsubmit = async e => {
 };
 $("formKlucz").onsubmit = e => { e.preventDefault(); const k = $("klucz").value.trim(); if (!/^[\w.-]{20,}$/.test(k)) { $("bladKlucz").textContent = "To nie wygląda na klucz Gemini. Skopiuj go w całości."; return; } try { localStorage.setItem("mytube-klucz", k); } catch {} $("oknoUstaw").close(); toast("Klucz zapisany."); rysujPanel(); };
 $("usunKlucz").onclick = () => { try { localStorage.removeItem("mytube-klucz"); } catch {} $("klucz").value = ""; toast("Klucz usunięty."); rysujPanel(); };
+$("formKluczYT").onsubmit = e => { e.preventDefault(); const k = $("kluczYT").value.trim(); if (!/^[\w.-]{20,}$/.test(k)) { $("bladKluczYT").textContent = "To nie wygląda na klucz. Skopiuj go w całości."; return; } try { localStorage.setItem("mytube-klucz-yt", k); } catch {} $("oknoUstaw").close(); toast("Klucz zapisany."); if (location.hash === "#szukaj") { gdzieSzukam = "yt"; trasa(); } };
+$("usunKluczYT").onclick = () => { try { localStorage.removeItem("mytube-klucz-yt"); } catch {} $("kluczYT").value = ""; toast("Klucz usunięty."); };
 $("kopia").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(stan, null, 1)], {type:"application/json"})); a.download = "mytube-kopia.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
 $("wczytaj").onclick = () => $("plik").click();
 $("plik").onchange = async e => { const p = e.target.files[0]; e.target.value = ""; if (!p) return; try { const d = JSON.parse(await p.text()); if (!d || !Array.isArray(d.moje)) throw 0; stan = popraw(d); zapisz(); $("oknoUstaw").close(); trasa(); toast("Kopia wczytana."); } catch { toast("To nie jest kopia z MyTube."); } };
@@ -778,7 +843,17 @@ document.addEventListener("click", e => {
   const c = s => e.target.closest(s); let g;
   if (c("[data-zamknij]")) return c("dialog").close();
   if (c("[data-dodaj]") || c("#dodaj")) return otworzDodaj();
-  if (c("[data-ustaw]") || c("#ustaw")) return otworzUstaw();
+  if (g = c("[data-ustaw],#ustaw")) return otworzUstaw(g.dataset.ustaw);
+  if (g = c("[data-szukam]")) { gdzieSzukam = g.dataset.szukam; trasa(); document.querySelector("[data-szukam][aria-selected=true]")?.focus({preventScroll:true}); return; }
+  if (g = c("[data-ytczas]")) { ytCzas = Number(g.dataset.ytczas); ytIle = NARAZ; wynikiYT(); document.querySelector("[data-ytczas][aria-pressed=true]")?.focus({preventScroll:true}); return; }
+  if (c("#wiecejYT")) { const od = ytIle; ytIle += NARAZ; wynikiYT(); document.querySelectorAll(".trzy .film>a")[od]?.focus({preventScroll:true}); return; }
+  if (g = c("[data-dopisz]")) {
+    const f = znajdz(g.dataset.dopisz); if (!f) return;
+    if (!stan.moje.some(x => x.id === f.id)) { stan.moje.unshift({id:f.id, tytul:f.tytul, a:f.a, sek:f.sek, ...(f.o ? {o:f.o} : {})}); zapisz(); menu(decodeURIComponent(location.hash.slice(1))); }
+    toast("Dodane. Znajdziesz w zakładce „Dodane”.");
+    if (teraz) g.outerHTML = USUN; else { g.textContent = "Masz w MyTube"; g.disabled = true; }
+    return;
+  }
   if (g = c("[data-czas]")) { ileCzasu = Number(g.dataset.czas); pisz("mytube-czas", ileCzasu); pokazane = NARAZ; glowna(); document.querySelector(`[data-czas="${ileCzasu}"]`)?.focus({preventScroll:true}); return; }
   if (g = c("[data-projekt],[data-haslo]")) {
     const {projekt, haslo} = g.dataset; wybor = projekt ? {id:projekt} : {...wybor, haslo}; pisz("mytube-projekt", wybor); pokazane = NARAZ; projekty();
@@ -825,7 +900,7 @@ document.addEventListener("submit", e => {
   zapisz(); rysujPanel(); $("notatka").focus();
 });
 document.addEventListener("keydown", e => { if (e.target.id === "notatka" && e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === "Escape") { $("gora").classList.remove("szuka"); } });
-$("formSzukaj").onsubmit = e => { e.preventDefault(); fraza = $("szukaj").value.trim(); $("gora").classList.remove("szuka"); $("szukaj").blur(); fraza ? idz("szukaj") : idz(""); };
+$("formSzukaj").onsubmit = e => { e.preventDefault(); fraza = $("szukaj").value.trim(); nowaFraza(); $("gora").classList.remove("szuka"); $("szukaj").blur(); fraza ? idz("szukaj") : idz(""); };
 $("szukaj").onblur = () => setTimeout(() => $("gora").classList.remove("szuka"), 200);
 
 /* ================= adresy ================= */
